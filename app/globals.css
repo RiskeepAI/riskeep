@@ -307,7 +307,16 @@ code, pre, .font-mono {
 }
 
 /* ─── Reduced motion ─────────────────────────────────────── */
+/* Foco visible al navegar con el teclado */
+:where(a, button, input, select, textarea, summary, [tabindex="0"]):focus-visible {
+  outline: 2px solid #fbbf24;
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  [class*="animate-"] { animation-duration: 0.01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; }
   .animate-ticker,
   .animate-ticker-fast,
   .anim-fade-up,

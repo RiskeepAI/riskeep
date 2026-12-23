@@ -1,4 +1,5 @@
 import dynamic from 'next/dynamic'
+import { SUBSCRIPTIONS_OPEN } from '@/lib/launch'
 import Navbar from '@/components/landing/Navbar'
 import Hero from '@/components/landing/Hero'
 import GlobalBackground from '@/components/ui/GlobalBackground'
@@ -20,6 +21,7 @@ const Footer      = dynamic(() => import('@/components/landing/Footer'))
 
 // Datos estructurados (schema.org) para buscadores: qué es ARIA, en qué
 // sistemas funciona y sus precios. Solo hechos verificables.
+const availability = SUBSCRIPTIONS_OPEN ? 'https://schema.org/InStock' : 'https://schema.org/PreOrder'
 const JSON_LD = {
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
@@ -34,8 +36,8 @@ const JSON_LD = {
   publisher: { '@type': 'Organization', name: 'Riskeep', url: 'https://riskeep.com', email: 'support@riskeep.com' },
   offers: [
     { '@type': 'Offer', name: 'Modo demo', price: '0', priceCurrency: 'EUR' },
-    { '@type': 'Offer', name: 'Plan mensual', price: '19', priceCurrency: 'EUR' },
-    { '@type': 'Offer', name: 'Plan anual', price: '149', priceCurrency: 'EUR' },
+    { '@type': 'Offer', name: 'Plan mensual', price: '19', priceCurrency: 'EUR', availability },
+    { '@type': 'Offer', name: 'Plan anual', price: '149', priceCurrency: 'EUR', availability },
   ],
 }
 
@@ -48,7 +50,7 @@ export default function LandingPage() {
       />
       <GlobalBackground />
       <Navbar />
-      <main>
+      <main id="contenido" tabIndex={-1} className="outline-none">
         <Hero />
         <Ticker />
         <div className="section-divider" />

@@ -77,7 +77,7 @@ function Shot({ src, alt, caption, onOpen, priority = false, label, frame = true
             <span className="w-2.5 h-2.5 rounded-full bg-red-400/60" />
             <span className="w-2.5 h-2.5 rounded-full bg-amber-400/60" />
             <span className="w-2.5 h-2.5 rounded-full bg-green-400/60" />
-            <span className="ml-3 text-[10px] font-mono text-slate-500 truncate">ARIA</span>
+            <span className="ml-3 text-xs font-mono text-slate-400 truncate">ARIA</span>
           </div>
         )}
         <Image
@@ -88,11 +88,11 @@ function Shot({ src, alt, caption, onOpen, priority = false, label, frame = true
           sizes="(max-width: 1024px) 100vw, 1100px"
           className="w-full h-auto transition-transform duration-500 group-hover:scale-[1.01]"
         />
-        <span className="absolute right-3 bottom-3 inline-flex items-center gap-1 px-2 py-1 rounded-md bg-black/70 text-[10px] font-mono text-slate-300 opacity-0 group-hover:opacity-100 transition-opacity">
+        <span className="absolute right-3 bottom-3 inline-flex items-center gap-1 px-2 py-1 rounded-md bg-black/70 text-xs font-mono text-slate-300 opacity-0 group-hover:opacity-100 transition-opacity">
           <Maximize2 className="w-3 h-3" /> {label}
         </span>
       </button>
-      {caption && <figcaption className="mt-3 text-xs text-slate-500 leading-relaxed">{caption}</figcaption>}
+      {caption && <figcaption className="mt-3 text-xs text-slate-400 leading-relaxed">{caption}</figcaption>}
     </figure>
   )
 }
@@ -162,7 +162,7 @@ export default function AriaPageContent() {
   const fillDD = (s: string) => s.replace('{dd}', num(BACKTEST.maxDrawdownR, 1)).replace('{streak}', String(BACKTEST.maxConsecLosses))
 
   return (
-    <main className="relative pt-28 pb-10">
+    <main id="contenido" tabIndex={-1} className="outline-none relative pt-28 pb-10">
       {/* ── Cabecera ─────────────────────────────────────────────────────── */}
       <section className="px-6">
         <div className="max-w-6xl mx-auto">
@@ -191,7 +191,7 @@ export default function AriaPageContent() {
           <HeroShot floats={p.floats}>
             <Shot src={shots.panel} alt={p.shots[0].t} onOpen={open} priority label={p.open} />
           </HeroShot>
-          <p className="mt-8 text-xs text-slate-500 leading-relaxed text-center max-w-3xl mx-auto">{p.heroCaption} {p.demoNote}</p>
+          <p className="mt-8 text-xs text-slate-400 leading-relaxed text-center max-w-3xl mx-auto">{p.heroCaption} {p.demoNote}</p>
         </div>
       </section>
 
@@ -226,7 +226,7 @@ export default function AriaPageContent() {
               <div className="h-full rounded-2xl border border-green-500/25 bg-green-500/[0.04] p-6 sm:p-7">
                 <div className="flex flex-wrap items-center gap-3 mb-3">
                   <h3 className="font-heading text-2xl font-bold text-white">{p.trendName}</h3>
-                  <span className="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-widest px-2.5 py-1 rounded-full border border-green-500/30 bg-green-500/10 text-green-400">
+                  <span className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-widest px-2.5 py-1 rounded-full border border-green-500/30 bg-green-500/10 text-green-400">
                     <CheckCircle2 className="w-3 h-3" />{p.trendTag}
                   </span>
                 </div>
@@ -235,14 +235,14 @@ export default function AriaPageContent() {
                   {trendStats.map(s => (
                     <div key={s.l} className="rounded-xl border border-white/8 bg-black/30 p-3">
                       <p className={`font-mono text-lg sm:text-xl font-semibold ${s.c}`}>{s.v}</p>
-                      <p className="text-[11px] text-slate-500 mt-0.5">{s.l}</p>
+                      <p className="text-xs text-slate-400 mt-0.5">{s.l}</p>
                     </div>
                   ))}
                 </div>
                 <p className="mt-4 text-xs font-mono text-cyan-300/80">
                   {p.trendStats.split.replace('{train}', `+${num(BACKTEST.trainR)}R`).replace('{test}', `+${num(BACKTEST.testR)}R`)}
                 </p>
-                <p className="mt-2 text-[11px] text-slate-500 leading-relaxed">
+                <p className="mt-2 text-xs text-slate-400 leading-relaxed">
                   {p.trendNote.replace('{from}', fmtDate(BACKTEST.from)).replace('{to}', fmtDate(BACKTEST.to)).replace('{symbols}', String(BACKTEST.symbols))}
                 </p>
               </div>
@@ -253,14 +253,14 @@ export default function AriaPageContent() {
                   <div className="rounded-2xl border border-white/8 bg-white/[0.02] p-5">
                     <div className="flex items-center justify-between gap-3">
                       <h3 className="font-heading text-white font-semibold">{m.n}</h3>
-                      <span className="text-[10px] font-mono uppercase tracking-widest px-2 py-0.5 rounded-full border border-amber-500/30 bg-amber-500/10 text-amber-400">{p.expTag}</span>
+                      <span className="text-xs font-mono uppercase tracking-widest px-2 py-0.5 rounded-full border border-amber-500/30 bg-amber-500/10 text-amber-400">{p.expTag}</span>
                     </div>
                     <p className="text-sm text-slate-400 leading-relaxed mt-2">{m.d}</p>
                     <p className="text-xs font-mono text-amber-300/80 mt-2">Backtest: {m.b}</p>
                   </div>
                 </AnimateIn>
               ))}
-              <p className="flex gap-2 text-xs text-slate-500 leading-relaxed">
+              <p className="flex gap-2 text-xs text-slate-400 leading-relaxed">
                 <FlaskConical className="w-4 h-4 flex-shrink-0 text-amber-400/70" />{p.expNote}
               </p>
             </div>
@@ -268,7 +268,7 @@ export default function AriaPageContent() {
 
           <AnimateIn className="mt-16">
             <h3 className="font-heading text-2xl font-bold text-white">{p.exTitle}</h3>
-            <p className="text-sm text-slate-500 mt-1 mb-6">{p.exSub}</p>
+            <p className="text-sm text-slate-400 mt-1 mb-6">{p.exSub}</p>
             <ExampleTrade labels={p.exLabels} steps={p.exSteps} locale={locale} />
             <p className="mt-5 flex gap-3 rounded-xl border border-white/8 bg-white/[0.02] p-4 text-sm text-slate-400 leading-relaxed">
               <AlertTriangle className="w-4 h-4 text-amber-400 flex-shrink-0 mt-0.5" />
@@ -287,7 +287,7 @@ export default function AriaPageContent() {
             <div className="overflow-x-auto rounded-2xl border border-white/8 bg-white/[0.02]">
               <table className="w-full min-w-[640px] text-sm">
                 <thead>
-                  <tr className="text-left text-[10px] font-mono uppercase tracking-[0.15em] text-slate-500 border-b border-white/8">
+                  <tr className="text-left text-xs font-mono uppercase tracking-[0.15em] text-slate-400 border-b border-white/8">
                     {p.mkCols.map(c => <th key={c} className="px-5 py-3 font-medium">{c}</th>)}
                   </tr>
                 </thead>
@@ -296,7 +296,7 @@ export default function AriaPageContent() {
                     <tr key={cls} className="border-b border-white/5 last:border-0 align-top">
                       <td className="px-5 py-3.5 text-white font-medium whitespace-nowrap">{cls}</td>
                       <td className="px-5 py-3.5 whitespace-nowrap">
-                        <span className={`text-[10px] font-mono uppercase tracking-widest px-2 py-0.5 rounded-full border ${
+                        <span className={`text-xs font-mono uppercase tracking-widest px-2 py-0.5 rounded-full border ${
                           i === 0 ? 'border-green-500/30 bg-green-500/10 text-green-400'
                           : i === 1 ? 'border-amber-500/30 bg-amber-500/10 text-amber-400'
                           : 'border-violet-500/30 bg-violet-500/10 text-violet-300'}`}>{status}</span>
@@ -308,7 +308,7 @@ export default function AriaPageContent() {
                 </tbody>
               </table>
             </div>
-            <p className="mt-3 text-xs text-slate-500">{p.mkTableNote}</p>
+            <p className="mt-3 text-xs text-slate-400">{p.mkTableNote}</p>
           </AnimateIn>
 
           <AnimateIn className="grid lg:grid-cols-2 gap-8 mt-12 items-start">
@@ -327,11 +327,11 @@ export default function AriaPageContent() {
                   {p.gradCriteria.map(([v, l]) => (
                     <div key={l} className="rounded-xl border border-white/8 bg-black/30 p-3 text-center">
                       <p className="font-mono text-sm sm:text-[15px] font-semibold text-green-400 whitespace-nowrap">{v}</p>
-                      <p className="text-[11px] text-slate-500 mt-0.5 leading-tight">{l}</p>
+                      <p className="text-xs text-slate-400 mt-0.5 leading-tight">{l}</p>
                     </div>
                   ))}
                 </div>
-                <p className="text-xs text-slate-500 mt-4 leading-relaxed">{p.gradNote}</p>
+                <p className="text-xs text-slate-400 mt-4 leading-relaxed">{p.gradNote}</p>
               </div>
             </>
           </AnimateIn>
@@ -350,7 +350,7 @@ export default function AriaPageContent() {
             {p.riskLayers.map((l, i) => (
               <AnimateIn key={l.t} delay={(i % 4) * 50}>
                 <div className="h-full rounded-2xl border border-white/8 bg-white/[0.02] p-5">
-                  <span className="text-[11px] font-mono text-amber-400/80">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="text-xs font-mono text-amber-400/80">{String(i + 1).padStart(2, '0')}</span>
                   <h3 className="font-heading text-white font-semibold mt-1">{l.t}</h3>
                   <p className="text-sm text-slate-400 leading-relaxed mt-1.5">{l.d}</p>
                 </div>
@@ -441,7 +441,7 @@ export default function AriaPageContent() {
             <div className="space-y-2">
               <h3 className="font-heading text-white text-xl font-semibold">{cur.t}</h3>
               <p className="text-sm text-slate-400 leading-relaxed">{cur.d}</p>
-              <p className="text-[11px] text-slate-600 pt-2">{p.demoNote}</p>
+              <p className="text-xs text-slate-400 pt-2">{p.demoNote}</p>
             </div>
           </div>
 
@@ -450,7 +450,7 @@ export default function AriaPageContent() {
             {p.tools.map(([t, d]) => (
               <div key={t} className="rounded-xl border border-white/8 bg-white/[0.02] px-4 py-3.5">
                 <p className="text-sm text-white font-medium">{t}</p>
-                <p className="text-xs text-slate-500 mt-0.5 leading-relaxed">{d}</p>
+                <p className="text-xs text-slate-400 mt-0.5 leading-relaxed">{d}</p>
               </div>
             ))}
           </div>
@@ -493,7 +493,7 @@ export default function AriaPageContent() {
               </Link>
             )}
           </div>
-          <p className="text-[11px] text-slate-500 max-w-2xl mx-auto pt-4 leading-relaxed">{p.disclaimer}</p>
+          <p className="text-xs text-slate-400 max-w-2xl mx-auto pt-4 leading-relaxed">{p.disclaimer}</p>
         </AnimateIn>
       </section>
 

@@ -65,36 +65,40 @@ export default function LoginForm() {
   return (
     <form onSubmit={handleSubmit} className="space-y-5">
       <div className="space-y-2">
-        <label className="text-sm font-medium text-slate-300">{t.auth.loginEmail}</label>
+        <label htmlFor="email" className="text-sm font-medium text-slate-300">{t.auth.loginEmail}</label>
         <input
+          id="email"
+          autoComplete="email"
           type="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder="tu@email.com"
           required
-          className="w-full px-4 py-3 rounded-xl bg-white/6 border border-white/12 text-white placeholder-slate-600 focus:outline-none focus:border-blue-500/60 focus:bg-white/8 transition-all text-sm"
+          className="w-full px-4 py-3 rounded-xl bg-white/6 border border-white/12 text-white placeholder-slate-400 focus:outline-none focus:border-blue-500/60 focus:bg-white/8 transition-all text-sm"
         />
       </div>
 
       <div className="space-y-2">
         <div className="flex items-center justify-between">
-          <label className="text-sm font-medium text-slate-300">{t.auth.loginPassword}</label>
+          <label htmlFor="password" className="text-sm font-medium text-slate-300">{t.auth.loginPassword}</label>
           <Link href="/forgot-password" className="text-xs text-blue-400 hover:text-blue-300 transition-colors">
             {t.auth.loginForgot}
           </Link>
         </div>
         <input
+          id="password"
+          autoComplete="current-password"
           type="password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
           placeholder="••••••••"
           required
-          className="w-full px-4 py-3 rounded-xl bg-white/6 border border-white/12 text-white placeholder-slate-600 focus:outline-none focus:border-blue-500/60 focus:bg-white/8 transition-all text-sm"
+          className="w-full px-4 py-3 rounded-xl bg-white/6 border border-white/12 text-white placeholder-slate-400 focus:outline-none focus:border-blue-500/60 focus:bg-white/8 transition-all text-sm"
         />
       </div>
 
       {error && (
-        <p className="text-sm text-red-400 bg-red-500/10 border border-red-500/20 rounded-lg px-4 py-3">
+        <p role="alert" className="text-sm text-red-400 bg-red-500/10 border border-red-500/20 rounded-lg px-4 py-3">
           {error}
         </p>
       )}

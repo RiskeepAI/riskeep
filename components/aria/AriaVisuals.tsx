@@ -130,13 +130,13 @@ export function CycleTimeline({ steps, icons }: { steps: { t: string; d: string 
           return (
             <li key={s.t} className={`grid grid-cols-[32px_1fr] lg:grid-cols-[1fr_56px_1fr] gap-x-4 lg:gap-x-0 items-center ${i ? 'lg:-mt-10' : ''}`}>
               <span className={`col-start-1 row-start-1 lg:col-start-2 justify-self-center z-10 w-8 h-8 lg:w-10 lg:h-10 rounded-full border flex items-center justify-center transition-all duration-500 ${
-                on ? 'border-cyan-400/70 bg-[#06202a] text-cyan-300 shadow-[0_0_18px_rgba(34,211,238,0.35)]' : 'border-white/15 bg-[#0A0F1E] text-slate-600'}`}>
+                on ? 'border-cyan-400/70 bg-[#06202a] text-cyan-300 shadow-[0_0_18px_rgba(34,211,238,0.35)]' : 'border-white/15 bg-[#0A0F1E] text-slate-400'}`}>
                 <Icon className="w-4 h-4" />
               </span>
               <div className={`col-start-2 row-start-1 ${right ? 'lg:col-start-3 lg:pl-8' : 'lg:col-start-1 lg:pr-8 lg:text-right'}`}>
                 <div className={`rounded-2xl border p-5 transition-all duration-500 ${
                   on ? 'border-white/12 bg-white/[0.035] opacity-100 translate-y-0' : 'border-white/6 bg-white/[0.015] opacity-50 translate-y-1'}`}>
-                  <span className="text-[11px] font-mono text-slate-500">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="text-xs font-mono text-slate-400">{String(i + 1).padStart(2, '0')}</span>
                   <h3 className="font-heading text-white font-semibold mt-0.5">{s.t}</h3>
                   <p className="text-sm text-slate-400 leading-relaxed mt-1.5">{s.d}</p>
                 </div>
@@ -193,7 +193,7 @@ export function ExampleTrade({ labels, steps, locale }: {
           {[96, 100, 104, 108, 112, 116, 120].map(v => (
             <g key={v}>
               <line x1={PL} x2={W - PR} y1={y(v)} y2={y(v)} stroke="rgba(255,255,255,0.05)" strokeDasharray="3 4" />
-              <text x={PL - 8} y={y(v) + 5} textAnchor="end" fontFamily="var(--font-mono)" className="fill-slate-600 text-[18px] sm:text-[11px]">{v}</text>
+              <text x={PL - 8} y={y(v) + 5} textAnchor="end" fontFamily="var(--font-mono)" className="fill-slate-600 text-[18px] sm:text-xs">{v}</text>
             </g>
           ))}
           {/* Zona de riesgo (1R) entre la entrada y el stop inicial */}
@@ -202,7 +202,7 @@ export function ExampleTrade({ labels, steps, locale }: {
           <line x1={x(0)} x2={W - PR} y1={y(EX_STOP0)} y2={y(EX_STOP0)} stroke="rgba(248,113,113,0.7)" strokeDasharray="4 4" style={fade(0.3)} />
           <text x={W - PR + 6} y={y(100) + 4} fontSize="11" className="fill-slate-400 hidden sm:block" style={fade(0.1)}>{labels.entry} 100</text>
           <text x={W - PR + 6} y={y(EX_STOP0) + 4} fontSize="11" className="fill-red-400 hidden sm:block" style={fade(0.3)}>{labels.stop}</text>
-          <text x={x(0) + 6} y={(y(100) + y(EX_STOP0)) / 2 + 5} fontFamily="var(--font-mono)" className="fill-red-300/80 text-[18px] sm:text-[11px]" style={fade(0.4)}>1R</text>
+          <text x={x(0) + 6} y={(y(100) + y(EX_STOP0)) / 2 + 5} fontFamily="var(--font-mono)" className="fill-red-300/80 text-[18px] sm:text-xs" style={fade(0.4)}>1R</text>
 
           <path d={trail} pathLength={1} fill="none" stroke="#F59E0B" strokeWidth="1.6" strokeDasharray="1" style={draw(0.9, 2)} />
           <path d={line} pathLength={1} fill="none" stroke="#22C55E" strokeWidth="2.2" strokeLinejoin="round" strokeLinecap="round" style={draw(0.5, 2)} />
@@ -217,7 +217,7 @@ export function ExampleTrade({ labels, steps, locale }: {
           </text>
           <text x={x(14)} y={y(EX_TRAIL[14]) + 16} fontSize="11" className="fill-amber-400/90 hidden sm:block" style={fade(1.8)}>{labels.trail}</text>
         </svg>
-        <div className="flex flex-wrap gap-4 mt-2 text-[11px] text-slate-500">
+        <div className="flex flex-wrap gap-4 mt-2 text-xs text-slate-400">
           <span className="flex items-center gap-1.5"><span className="w-3 h-0.5 bg-green-500 rounded" />{labels.price}</span>
           <span className="flex items-center gap-1.5"><span className="w-3 h-0.5 bg-red-400 rounded" />{labels.stop}</span>
           <span className="flex items-center gap-1.5"><span className="w-3 h-0.5 bg-amber-400 rounded" />{labels.trail}</span>
@@ -273,12 +273,12 @@ export function RiskCalc({ t, locale, expR, ddR, streak }: {
       <dl className="grid grid-cols-2 lg:grid-cols-4 gap-3 mt-5">
         {rows.map(r => (
           <div key={r.l} className="flex flex-col-reverse justify-end rounded-xl border border-white/8 bg-black/30 p-3">
-            <dt className="text-[11px] text-slate-500 mt-0.5 leading-snug">{r.l}</dt>
-            <dd className={`font-mono text-lg font-semibold ${r.c}`}>{r.v}{r.sub && <span className="text-xs text-slate-500 font-normal ml-1.5">{r.sub}</span>}</dd>
+            <dt className="text-xs text-slate-400 mt-0.5 leading-snug">{r.l}</dt>
+            <dd className={`font-mono text-lg font-semibold ${r.c}`}>{r.v}{r.sub && <span className="text-xs text-slate-400 font-normal ml-1.5">{r.sub}</span>}</dd>
           </div>
         ))}
       </dl>
-      <p className="text-[11px] text-slate-500 mt-3">{t.note}</p>
+      <p className="text-xs text-slate-400 mt-3">{t.note}</p>
     </div>
   )
 }

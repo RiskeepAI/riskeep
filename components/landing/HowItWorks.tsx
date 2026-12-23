@@ -151,7 +151,7 @@ export default function HowItWorks() {
                 {/* Arrow connector */}
                 {i < steps.length - 1 && (
                   <div className="flex items-center justify-center px-3 flex-shrink-0">
-                    <ArrowRight className="w-5 h-5 text-slate-700"/>
+                    <ArrowRight className="w-5 h-5 text-slate-400"/>
                   </div>
                 )}
               </div>

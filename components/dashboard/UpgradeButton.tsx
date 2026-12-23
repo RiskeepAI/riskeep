@@ -49,7 +49,7 @@ export default function UpgradeButton({ plan, label, recommended }: Props) {
               <Zap className="w-3.5 h-3.5" />
               {label}
             </span>
-            <span className="text-[10px] text-blue-100 font-normal">Más popular · 2 meses gratis</span>
+            <span className="text-xs text-blue-100 font-normal">Más popular · 2 meses gratis</span>
           </>
         )}
       </button>

@@ -10,7 +10,7 @@ function TickerItem({ icon, text }: { icon: string; text: string }) {
     <span className="inline-flex items-center gap-2.5 px-6 text-sm text-slate-400 whitespace-nowrap">
       <span className="text-base">{icon}</span>
       <span>{text}</span>
-      <span className="ml-6 text-slate-700">·</span>
+      <span className="ml-6 text-slate-400">·</span>
     </span>
   )
 }

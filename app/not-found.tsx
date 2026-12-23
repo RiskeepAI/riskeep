@@ -50,7 +50,7 @@ export default function NotFound() {
         </div>
 
         <div className="mt-10 pt-6 border-t border-white/8">
-          <p className="text-xs text-slate-600 flex items-center justify-center gap-1.5">
+          <p className="text-xs text-slate-400 flex items-center justify-center gap-1.5">
             <Search className="w-3.5 h-3.5" />
             ¿Buscabas la guía de usuario, precios o soporte? Están en&nbsp;
             <Link href="/" className="text-cyan-400 hover:text-cyan-300 transition-colors">riskeep.com</Link>

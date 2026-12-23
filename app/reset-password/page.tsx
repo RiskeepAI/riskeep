@@ -53,31 +53,35 @@ export default function ResetPasswordPage() {
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="space-y-2">
-            <label className="text-sm font-medium text-slate-300">Nueva contraseña</label>
+            <label htmlFor="password" className="text-sm font-medium text-slate-300">Nueva contraseña</label>
             <input
+              id="password"
+              autoComplete="new-password"
               type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="••••••••"
               required
-              className="w-full px-4 py-3 rounded-xl bg-white/6 border border-white/12 text-white placeholder-slate-600 focus:outline-none focus:border-blue-500/60 transition-all text-sm"
+              className="w-full px-4 py-3 rounded-xl bg-white/6 border border-white/12 text-white placeholder-slate-400 focus:outline-none focus:border-blue-500/60 transition-all text-sm"
             />
           </div>
 
           <div className="space-y-2">
-            <label className="text-sm font-medium text-slate-300">Confirmar contraseña</label>
+            <label htmlFor="confirm" className="text-sm font-medium text-slate-300">Confirmar contraseña</label>
             <input
+              id="confirm"
+              autoComplete="new-password"
               type="password"
               value={confirm}
               onChange={(e) => setConfirm(e.target.value)}
               placeholder="••••••••"
               required
-              className="w-full px-4 py-3 rounded-xl bg-white/6 border border-white/12 text-white placeholder-slate-600 focus:outline-none focus:border-blue-500/60 transition-all text-sm"
+              className="w-full px-4 py-3 rounded-xl bg-white/6 border border-white/12 text-white placeholder-slate-400 focus:outline-none focus:border-blue-500/60 transition-all text-sm"
             />
           </div>
 
           {error && (
-            <p className="text-sm text-red-400 bg-red-500/10 border border-red-500/20 rounded-lg px-4 py-3">
+            <p role="alert" className="text-sm text-red-400 bg-red-500/10 border border-red-500/20 rounded-lg px-4 py-3">
               {error}
             </p>
           )}

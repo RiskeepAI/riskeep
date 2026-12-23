@@ -59,7 +59,7 @@ export default function LoginPageContent() {
           </Suspense>
         </div>
 
-        <p className="text-center text-sm text-slate-500">
+        <p className="text-center text-sm text-slate-400">
           {t.auth.loginNoAccount}{' '}
           <Link
             href={plan ? `/register?plan=${plan}` : '/register'}

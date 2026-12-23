@@ -100,6 +100,7 @@ export default function Pricing() {
           {(['monthly', 'yearly'] as const).map((b) => (
             <button
               key={b}
+              aria-pressed={billing === b}
               onClick={() => setBilling(b)}
               className={`px-5 py-2 rounded-lg text-sm font-medium transition-all cursor-pointer flex items-center gap-2 ${
                 billing === b

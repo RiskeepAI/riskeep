@@ -23,13 +23,13 @@ export default function NovedadesContent() {
   const fmtDate = (d: string) => new Date(d + 'T00:00:00').toLocaleDateString(locale, { day: 'numeric', month: 'long', year: 'numeric' })
 
   return (
-    <main className="relative pt-28 pb-10 px-6">
+    <main id="contenido" tabIndex={-1} className="outline-none relative pt-28 pb-10 px-6">
       <div className="max-w-4xl mx-auto">
         <AnimateIn immediate className="text-center space-y-4 mb-14">
           <SectionChip color="green">{n.chip}</SectionChip>
           <h1 className="font-heading text-4xl sm:text-5xl font-bold tracking-tight text-white">{n.title}</h1>
           <p className="text-slate-400 text-lg leading-relaxed max-w-2xl mx-auto">{n.subtitle}</p>
-          <p className="inline-flex items-center gap-2 text-xs text-slate-500">
+          <p className="inline-flex items-center gap-2 text-xs text-slate-400">
             <RefreshCw className="w-3.5 h-3.5" />{n.updateNote}
           </p>
         </AnimateIn>
@@ -44,9 +44,9 @@ export default function NovedadesContent() {
                 <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
                   <h2 className="font-heading text-2xl sm:text-3xl font-bold text-white">ARIA {r.version}</h2>
                   {ri === 0 && (
-                    <span className="text-[10px] font-mono uppercase tracking-widest px-2 py-0.5 rounded-full border border-green-500/30 bg-green-500/10 text-green-400">{n.latest}</span>
+                    <span className="text-xs font-mono uppercase tracking-widest px-2 py-0.5 rounded-full border border-green-500/30 bg-green-500/10 text-green-400">{n.latest}</span>
                   )}
-                  <time dateTime={r.date} className="text-sm font-mono text-slate-500">{fmtDate(r.date)}</time>
+                  <time dateTime={r.date} className="text-sm font-mono text-slate-400">{fmtDate(r.date)}</time>
                 </div>
                 <p className="font-heading text-lg text-slate-200 mt-2">{r.title}</p>
                 <p className="text-sm text-slate-400 leading-relaxed mt-1.5">{r.summary}</p>
@@ -54,11 +54,11 @@ export default function NovedadesContent() {
                 <div className="mt-6 space-y-6">
                   {r.groups.map(g => (
                     <div key={g.name}>
-                      <h3 className="text-[11px] font-mono uppercase tracking-[0.18em] text-slate-500 mb-3">{g.name}</h3>
+                      <h3 className="text-xs font-mono uppercase tracking-[0.18em] text-slate-400 mb-3">{g.name}</h3>
                       <ul className="space-y-2.5">
                         {g.items.map(([kind, text]) => (
                           <li key={text} className="flex gap-3 text-sm text-slate-300 leading-relaxed">
-                            <span className={`flex-shrink-0 w-[5.5rem] text-center self-start mt-0.5 text-[10px] font-mono uppercase tracking-wider px-1.5 py-0.5 rounded-md border ${KIND_STYLE[kind]}`}>
+                            <span className={`flex-shrink-0 w-[5.5rem] text-center self-start mt-0.5 text-xs font-mono uppercase tracking-wider px-1.5 py-0.5 rounded-md border ${KIND_STYLE[kind]}`}>
                               {n.kinds[kind]}
                             </span>
                             <span>{text}</span>
@@ -77,7 +77,7 @@ export default function NovedadesContent() {
         <AnimateIn className="mt-20 rounded-2xl border border-white/8 bg-white/[0.02] p-6 sm:p-8">
           <SectionChip color="violet">{n.roadmapChip}</SectionChip>
           <h2 className="font-heading text-2xl font-bold text-white mt-4">{n.roadmapTitle}</h2>
-          <p className="text-sm text-slate-500 mt-1">{n.roadmapSub}</p>
+          <p className="text-sm text-slate-400 mt-1">{n.roadmapSub}</p>
           <ul className="mt-5 space-y-3">
             {n.roadmap.map(t => (
               <li key={t} className="flex gap-3 text-sm text-slate-300 leading-relaxed">

@@ -31,7 +31,7 @@ export default function CancelButton() {
 
   if (step === 'done') {
     return (
-      <p className="text-xs text-slate-500 text-center pt-1">
+      <p className="text-xs text-slate-400 text-center pt-1">
         ✓ Cancelación programada. Seguirás teniendo acceso hasta que finalice el periodo actual.
       </p>
     )
@@ -80,7 +80,7 @@ export default function CancelButton() {
   return (
     <button
       onClick={() => setStep('confirm')}
-      className="text-xs text-slate-600 hover:text-red-400 transition-colors"
+      className="text-xs text-slate-400 hover:text-red-400 transition-colors"
     >
       Cancelar suscripción
     </button>

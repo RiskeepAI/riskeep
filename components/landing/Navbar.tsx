@@ -17,15 +17,17 @@ const LANGS: { value: Lang; flag: string; label: string }[] = [
 
 function LangSelector() {
   const { lang, setLang } = useLang()
+  const t = useT()
   const [open, setOpen]   = useState(false)
   const current = LANGS.find(l => l.value === lang) ?? LANGS[0]
 
   return (
-    <div className="relative">
+    <div className="relative" onKeyDown={e => { if (e.key === 'Escape') setOpen(false) }}>
       <button
         onClick={() => setOpen(o => !o)}
         className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm text-slate-400 hover:text-white hover:bg-white/8 transition-all cursor-pointer"
-        aria-label="Cambiar idioma"
+        aria-label={`${t.nav.language}: ${current.label}`}
+        aria-expanded={open}
       >
         <span className="text-base leading-none">{current.flag}</span>
         <span className="font-medium tracking-wide">{current.label}</span>
@@ -39,6 +41,8 @@ function LangSelector() {
             {LANGS.map(l => (
               <button
                 key={l.value}
+                lang={l.value}
+                aria-current={l.value === lang ? 'true' : undefined}
                 onClick={() => { setLang(l.value); setOpen(false) }}
                 className={`w-full flex items-center gap-2.5 px-4 py-2 text-sm transition-colors cursor-pointer
                   ${l.value === lang
@@ -93,6 +97,7 @@ export default function Navbar() {
 
   return (
     <header className={`fixed top-0 inset-x-0 z-50 border-b transition-all duration-300 ${scrolled ? 'border-white/6 bg-black/90 backdrop-blur-lg' : 'border-transparent bg-transparent backdrop-blur-none'}`}>
+      <a href="#contenido" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-10 focus:rounded-lg focus:bg-amber-500 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[#0A0F1E]">{t.nav.skip}</a>
       <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
         <Logo />
 
@@ -118,6 +123,7 @@ export default function Navbar() {
             onClick={() => setOpen(o => !o)}
             className="p-2 text-slate-400 hover:text-white transition-colors cursor-pointer"
             aria-label={open ? t.nav.closeMenu : t.nav.openMenu}
+            aria-expanded={open}
           >
             {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>

@@ -54,19 +54,21 @@ export default function ForgotPasswordPage() {
         ) : (
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="space-y-2">
-              <label className="text-sm font-medium text-slate-300">{t.auth.forgotEmailLabel}</label>
+              <label htmlFor="email" className="text-sm font-medium text-slate-300">{t.auth.forgotEmailLabel}</label>
               <input
+                id="email"
+                autoComplete="email"
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="tu@email.com"
                 required
-                className="w-full px-4 py-3 rounded-xl bg-white/6 border border-white/12 text-white placeholder-slate-600 focus:outline-none focus:border-blue-500/60 transition-all text-sm"
+                className="w-full px-4 py-3 rounded-xl bg-white/6 border border-white/12 text-white placeholder-slate-400 focus:outline-none focus:border-blue-500/60 transition-all text-sm"
               />
             </div>
 
             {error && (
-              <p className="text-sm text-red-400 bg-red-500/10 border border-red-500/20 rounded-lg px-4 py-3">
+              <p role="alert" className="text-sm text-red-400 bg-red-500/10 border border-red-500/20 rounded-lg px-4 py-3">
                 {error}
               </p>
             )}
@@ -81,7 +83,7 @@ export default function ForgotPasswordPage() {
           </form>
         )}
 
-        <p className="text-center text-sm text-slate-500">
+        <p className="text-center text-sm text-slate-400">
           <Link href="/login" className="text-blue-400 hover:text-blue-300 transition-colors">
             {t.auth.forgotBack}
           </Link>

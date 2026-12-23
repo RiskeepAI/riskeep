@@ -30,7 +30,7 @@ export default function RegisterPageContent() {
           </Suspense>
         </div>
 
-        <p className="text-center text-sm text-slate-500">
+        <p className="text-center text-sm text-slate-400">
           {t.auth.registerHasAccount}{' '}
           <Link href="/login" className="text-amber-400 hover:text-amber-300 transition-colors font-medium">
             {t.auth.registerLoginLink}

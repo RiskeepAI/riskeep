@@ -63,55 +63,63 @@ export default function RegisterForm() {
       )}
 
       <div className="space-y-2">
-        <label className="text-sm font-medium text-slate-300">{t.auth.registerName}</label>
+        <label htmlFor="name" className="text-sm font-medium text-slate-300">{t.auth.registerName}</label>
         <input
+          id="name"
+          autoComplete="name"
           type="text"
           value={name}
           onChange={(e) => setName(e.target.value)}
           placeholder={t.auth.registerNamePh}
           required
-          className="w-full px-4 py-3 rounded-xl bg-white/6 border border-white/12 text-white placeholder-slate-600 focus:outline-none focus:border-blue-500/60 focus:bg-white/8 transition-all text-sm"
+          className="w-full px-4 py-3 rounded-xl bg-white/6 border border-white/12 text-white placeholder-slate-400 focus:outline-none focus:border-blue-500/60 focus:bg-white/8 transition-all text-sm"
         />
       </div>
 
       <div className="space-y-2">
-        <label className="text-sm font-medium text-slate-300">{t.auth.registerEmail}</label>
+        <label htmlFor="email" className="text-sm font-medium text-slate-300">{t.auth.registerEmail}</label>
         <input
+          id="email"
+          autoComplete="email"
           type="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder="tu@email.com"
           required
-          className="w-full px-4 py-3 rounded-xl bg-white/6 border border-white/12 text-white placeholder-slate-600 focus:outline-none focus:border-blue-500/60 focus:bg-white/8 transition-all text-sm"
+          className="w-full px-4 py-3 rounded-xl bg-white/6 border border-white/12 text-white placeholder-slate-400 focus:outline-none focus:border-blue-500/60 focus:bg-white/8 transition-all text-sm"
         />
       </div>
 
       <div className="space-y-2">
-        <label className="text-sm font-medium text-slate-300">{t.auth.registerPassword}</label>
+        <label htmlFor="password" className="text-sm font-medium text-slate-300">{t.auth.registerPassword}</label>
         <input
+          id="password"
+          autoComplete="new-password"
           type="password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
           placeholder={t.auth.registerPassPh}
           required
-          className="w-full px-4 py-3 rounded-xl bg-white/6 border border-white/12 text-white placeholder-slate-600 focus:outline-none focus:border-blue-500/60 focus:bg-white/8 transition-all text-sm"
+          className="w-full px-4 py-3 rounded-xl bg-white/6 border border-white/12 text-white placeholder-slate-400 focus:outline-none focus:border-blue-500/60 focus:bg-white/8 transition-all text-sm"
         />
       </div>
 
       <div className="space-y-2">
-        <label className="text-sm font-medium text-slate-300">{t.auth.registerConfirm}</label>
+        <label htmlFor="confirm" className="text-sm font-medium text-slate-300">{t.auth.registerConfirm}</label>
         <input
+          id="confirm"
+          autoComplete="new-password"
           type="password"
           value={confirm}
           onChange={(e) => setConfirm(e.target.value)}
           placeholder={t.auth.registerConfirmPh}
           required
-          className="w-full px-4 py-3 rounded-xl bg-white/6 border border-white/12 text-white placeholder-slate-600 focus:outline-none focus:border-blue-500/60 focus:bg-white/8 transition-all text-sm"
+          className="w-full px-4 py-3 rounded-xl bg-white/6 border border-white/12 text-white placeholder-slate-400 focus:outline-none focus:border-blue-500/60 focus:bg-white/8 transition-all text-sm"
         />
       </div>
 
       {error && (
-        <p className="text-sm text-red-400 bg-red-500/10 border border-red-500/20 rounded-lg px-4 py-3">
+        <p role="alert" className="text-sm text-red-400 bg-red-500/10 border border-red-500/20 rounded-lg px-4 py-3">
           {error}
         </p>
       )}

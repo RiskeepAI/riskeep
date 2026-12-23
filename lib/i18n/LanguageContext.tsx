@@ -30,6 +30,9 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     }
   }, [])
 
+  // Lectores de pantalla y traductores: el idioma del documento sigue al elegido
+  useEffect(() => { document.documentElement.lang = lang }, [lang])
+
   function setLang(l: Lang) {
     setLangState(l)
     try { localStorage.setItem('rk-lang', l) } catch { /* ignore */ }

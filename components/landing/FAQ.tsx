@@ -28,18 +28,19 @@ export default function FAQ() {
             >
               <button
                 className="w-full flex items-center justify-between gap-4 px-6 py-5 text-left hover:bg-white/3 transition-colors"
+                aria-expanded={open === i}
+                aria-controls={`faq-${i}`}
                 onClick={() => setOpen(open === i ? null : i)}
               >
                 <span className="text-white font-medium">{faq.q}</span>
-                <ChevronDown
+                <ChevronDown aria-hidden
                   className={`w-5 h-5 text-slate-400 flex-shrink-0 transition-transform duration-200 ${open === i ? 'rotate-180' : ''}`}
                 />
               </button>
-              {open === i && (
-                <div className="px-6 pb-5 text-slate-400 text-sm leading-relaxed border-t border-white/8 pt-4">
+              {/* La respuesta está siempre en la página (buscadores); cerrada, oculta */}
+                <div id={`faq-${i}`} hidden={open !== i} className="px-6 pb-5 text-slate-400 text-sm leading-relaxed border-t border-white/8 pt-4">
                   {faq.a}
                 </div>
-              )}
             </div>
           ))}
         </div>

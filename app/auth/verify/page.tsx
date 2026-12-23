@@ -87,9 +87,9 @@ export default async function VerifyPage({ searchParams }: Props) {
           </div>
 
           {/* Resend hint */}
-          <p className="text-center text-xs text-slate-600">
+          <p className="text-center text-xs text-slate-400">
             ¿No recibiste el email?{' '}
-            <span className="text-slate-500 inline-flex items-center gap-1">
+            <span className="text-slate-400 inline-flex items-center gap-1">
               <RefreshCw className="w-3 h-3" />
               Espera unos minutos o revisa spam.
             </span>
@@ -98,9 +98,9 @@ export default async function VerifyPage({ searchParams }: Props) {
         </div>
 
         {/* Back link */}
-        <p className="mt-6 text-center text-xs text-slate-700">
+        <p className="mt-6 text-center text-xs text-slate-400">
           ¿Problemas?{' '}
-          <a href="mailto:soporte@riskeep.com" className="text-slate-500 hover:text-slate-300 transition-colors">
+          <a href="mailto:soporte@riskeep.com" className="text-slate-400 hover:text-slate-300 transition-colors">
             Contacta con soporte
           </a>
         </p>

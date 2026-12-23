@@ -23,7 +23,7 @@ type OsTab   = 'mac' | 'win' | 'lin'
 
 function Chip({ color, children }: { color: string; children: React.ReactNode }) {
   return (
-    <span className={`inline-flex items-center gap-1.5 text-[10px] font-mono tracking-widest uppercase px-3 py-1 rounded-full border ${color}`}>
+    <span className={`inline-flex items-center gap-1.5 text-xs font-mono tracking-widest uppercase px-3 py-1 rounded-full border ${color}`}>
       {children}
     </span>
   )
@@ -39,7 +39,7 @@ function SectionHeader({ icon, iconBg, title, sub }: {
       </div>
       <div>
         <h2 className="font-bold text-[1.45rem] text-white leading-tight">{title}</h2>
-        <p className="text-sm text-slate-500 mt-1">{sub}</p>
+        <p className="text-sm text-slate-400 mt-1">{sub}</p>
       </div>
     </div>
   )
@@ -102,7 +102,7 @@ function ObligationList({ items }: { items: { title: string; desc: string | Reac
     <div className="flex flex-col gap-3">
       {items.map((item, i) => (
         <div key={i} className="flex gap-3 p-4 rounded-xl bg-white/[.025] border border-white/8 hover:border-white/14 transition-colors">
-          <span className="w-6 h-6 rounded-full bg-blue-500/15 border border-blue-500/30 flex items-center justify-center font-mono text-[11px] text-blue-400 flex-shrink-0 mt-0.5">
+          <span className="w-6 h-6 rounded-full bg-blue-500/15 border border-blue-500/30 flex items-center justify-center font-mono text-xs text-blue-400 flex-shrink-0 mt-0.5">
             {i + 1}
           </span>
           <div>
@@ -119,7 +119,7 @@ function ObligationList({ items }: { items: { title: string; desc: string | Reac
 function DefRow({ term, def }: { term: string; def: string | React.ReactNode }) {
   return (
     <div className="flex flex-col sm:flex-row sm:gap-6 py-4 border-b border-white/6 last:border-0">
-      <dt className="text-xs font-mono tracking-widest uppercase text-slate-500 sm:w-40 flex-shrink-0 mb-1 sm:mb-0 mt-0.5">{term}</dt>
+      <dt className="text-xs font-mono tracking-widest uppercase text-slate-400 sm:w-40 flex-shrink-0 mb-1 sm:mb-0 mt-0.5">{term}</dt>
       <dd className="text-sm text-slate-400 leading-relaxed flex-1">{def}</dd>
     </div>
   )
@@ -133,31 +133,29 @@ function DocTable({ headers, rows }: {
   headers: string[]
   rows: (string | React.ReactNode)[][]
 }) {
+  // En el móvil cada fila se apila, con el nombre de la columna encima del dato
   return (
-    <div className="overflow-x-auto">
-      <table className="w-full text-sm border-collapse">
-        <thead>
-          <tr>
-            {headers.map((h, i) => (
-              <th key={i} className="text-left text-[10px] font-mono tracking-widest uppercase text-slate-500 py-2.5 px-3 border-b border-white/10">
-                {h}
-              </th>
+    <table className="block sm:table w-full text-sm border-collapse">
+      <thead className="hidden sm:table-header-group">
+        <tr>
+          {headers.map((h, i) => (
+            <th key={i} scope="col" className="text-left text-xs font-mono tracking-widest uppercase text-slate-400 py-2.5 px-3 border-b border-white/10">{h}</th>
+          ))}
+        </tr>
+      </thead>
+      <tbody className="block sm:table-row-group">
+        {rows.map((row, i) => (
+          <tr key={i} className="block sm:table-row py-3 sm:py-0 border-b border-white/6 last:border-0 hover:bg-white/[.02] transition-colors">
+            {row.map((cell, j) => (
+              <td key={j} className="block sm:table-cell py-1 sm:py-3 sm:px-3 text-slate-400 align-top leading-relaxed">
+                {j > 0 && <span className="sm:hidden block text-xs text-slate-300">{headers[j]}</span>}
+                {cell}
+              </td>
             ))}
           </tr>
-        </thead>
-        <tbody>
-          {rows.map((row, ri) => (
-            <tr key={ri} className="group hover:bg-white/[0.02] transition-colors">
-              {row.map((cell, ci) => (
-                <td key={ci} className="py-3.5 px-3 border-b border-white/6 text-slate-400 leading-relaxed align-top group-last:border-0">
-                  {cell}
-                </td>
-              ))}
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+        ))}
+      </tbody>
+    </table>
   )
 }
 
@@ -168,7 +166,7 @@ function Tag({ color = 'blue', children }: { color?: 'blue' | 'green' | 'purple'
     purple: 'bg-purple-500/10 text-purple-400  border-purple-500/25',
     yellow: 'bg-amber-500/10  text-amber-400   border-amber-500/25',
   }
-  return <span className={`inline-block whitespace-nowrap font-mono text-[10px] px-2 py-0.5 rounded border ${s[color]}`}>{children}</span>
+  return <span className={`inline-block whitespace-nowrap font-mono text-xs px-2 py-0.5 rounded border ${s[color]}`}>{children}</span>
 }
 
 function ModeCard({ emoji, label, name, desc, nameColor }: {
@@ -176,9 +174,9 @@ function ModeCard({ emoji, label, name, desc, nameColor }: {
 }) {
   return (
     <Card className="hover:border-blue-500/30 hover:-translate-y-0.5 transition-all duration-200 cursor-default">
-      <p className="text-[10px] font-mono tracking-widest uppercase text-slate-600 mb-2">{label}</p>
+      <p className="text-xs font-mono tracking-widest uppercase text-slate-400 mb-2">{label}</p>
       <p className={`font-bold text-base mb-2 ${nameColor}`}>{emoji} {name}</p>
-      <p className="text-xs text-slate-500 leading-relaxed">{desc}</p>
+      <p className="text-xs text-slate-400 leading-relaxed">{desc}</p>
     </Card>
   )
 }
@@ -204,7 +202,7 @@ function Step({ num, title, children, last = false }: {
 
 function Code({ children }: { children: React.ReactNode }) {
   return (
-    <code className="font-mono text-[11px] bg-white/7 border border-white/12 rounded px-1.5 py-0.5 text-cyan-400">
+    <code className="font-mono text-xs bg-white/7 border border-white/12 rounded px-1.5 py-0.5 text-cyan-400">
       {children}
     </code>
   )
@@ -303,7 +301,7 @@ function TabLegal() {
               </li>
             ))}
           </ul>
-          <p className="mt-4 text-xs text-slate-500 border-t border-white/8 pt-4">
+          <p className="mt-4 text-xs text-slate-400 border-t border-white/8 pt-4">
             <strong className="text-slate-400">{t.legal.legalRespFooter}</strong>
           </p>
         </div>
@@ -447,12 +445,12 @@ function TabTOS() {
       </Reveal>
       <Reveal delay={190}>
         <Card>
-          <p className="text-xs font-mono tracking-widest uppercase text-slate-600 mb-4">{t.legal.tosApiPracticesLabel}</p>
+          <p className="text-xs font-mono tracking-widest uppercase text-slate-400 mb-4">{t.legal.tosApiPracticesLabel}</p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {t.legal.tosApiPractices.map((item, i) => (
               <div key={i} className={`p-3.5 rounded-xl border text-sm ${item.icon === '✅' ? 'bg-emerald-500/5 border-emerald-500/15' : 'bg-rose-500/5 border-rose-500/15'}`}>
                 <p className="font-semibold text-white mb-1">{item.icon} {item.title}</p>
-                <p className="text-slate-500 text-xs leading-relaxed">{item.desc}</p>
+                <p className="text-slate-400 text-xs leading-relaxed">{item.desc}</p>
               </div>
             ))}
           </div>
@@ -595,7 +593,7 @@ function TabRequisitos() {
               headers={t.legal.reqHwHeaders}
               rows={[
                 [<strong key="1" className="text-white">CPU</strong>, t.legal.reqHwRows[0].rec, t.legal.reqHwRows[0].note],
-                [<strong key="2" className="text-white">RAM</strong>, t.legal.reqHwRows[1].rec, <span key="n">{t.legal.reqHwRows[1].note.split(' · ')[0]}<br /><span className="text-slate-600 text-xs">{t.legal.reqHwRows[1].note.split(' · ').slice(1).join(' · ')}</span></span>],
+                [<strong key="2" className="text-white">RAM</strong>, t.legal.reqHwRows[1].rec, <span key="n">{t.legal.reqHwRows[1].note.split(' · ')[0]}<br /><span className="text-slate-400 text-xs">{t.legal.reqHwRows[1].note.split(' · ').slice(1).join(' · ')}</span></span>],
                 [<strong key="3" className="text-white">{t.legal.reqHwRows[2].comp}</strong>, t.legal.reqHwRows[2].rec, t.legal.reqHwRows[2].note],
                 [<strong key="4" className="text-white">{t.legal.reqHwRows[3].comp}</strong>, t.legal.reqHwRows[3].rec, t.legal.reqHwRows[3].note],
                 [<strong key="5" className="text-white">{t.legal.reqHwRows[4].comp}</strong>, t.legal.reqHwRows[4].rec, t.legal.reqHwRows[4].note],
@@ -724,7 +722,7 @@ function TabInstalacion() {
       <Reveal delay={130}>
         <div className="flex gap-2.5 flex-wrap mb-6">
           {osTabs.map((tab) => (
-            <button key={tab.id} onClick={() => setOs(tab.id)}
+            <button key={tab.id} type="button" aria-pressed={os === tab.id} onClick={() => setOs(tab.id)}
               className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium border transition-all duration-200 ${
                 os === tab.id
                   ? 'bg-blue-500/14 border-blue-500/45 text-blue-400 shadow-[0_0_18px_rgba(59,130,246,.12)]'
@@ -760,7 +758,7 @@ function TabInstalacion() {
             <Download className="w-4 h-4 text-blue-400 flex-shrink-0" />
             <div className="flex-1">
               <p className="text-sm text-white group-hover:text-blue-300 transition-colors font-medium">{t.legal.instGuide}</p>
-              <p className="text-xs text-slate-500">{t.legal.instGuideDesc}</p>
+              <p className="text-xs text-slate-400">{t.legal.instGuideDesc}</p>
             </div>
             <span className="text-xs font-mono px-2 py-0.5 rounded border border-blue-500/25 text-blue-400/70">PDF</span>
           </a>
@@ -778,7 +776,7 @@ function TabInstalacion() {
               <Card className="hover:border-cyan-500/30 hover:-translate-y-0.5 transition-all duration-200">
                 <div className="text-2xl mb-3">{s.icon}</div>
                 <p className="font-semibold text-white text-sm mb-2">{s.title}</p>
-                <p className="text-xs text-slate-500 leading-relaxed">{s.desc}</p>
+                <p className="text-xs text-slate-400 leading-relaxed">{s.desc}</p>
               </Card>
             </Reveal>
           ))}
@@ -827,7 +825,7 @@ export default function LegalPage() {
 
       {/* ── HERO ── */}
       <section className="pt-36 pb-14 px-6 text-center relative">
-        <div className="animate-[fadeUp_.7s_cubic-bezier(.16,1,.3,1)_.1s_both] inline-flex items-center gap-2 text-[11px] font-mono tracking-widest uppercase text-cyan-400 bg-cyan-500/8 border border-cyan-500/22 rounded-full px-4 py-1.5 mb-7">
+        <div className="animate-[fadeUp_.7s_cubic-bezier(.16,1,.3,1)_.1s_both] inline-flex items-center gap-2 text-xs font-mono tracking-widest uppercase text-cyan-400 bg-cyan-500/8 border border-cyan-500/22 rounded-full px-4 py-1.5 mb-7">
           <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-[pulse_2s_infinite]" />
           {t.legal.docBadge} · v{process.env.NEXT_PUBLIC_ARIA_VERSION ?? '9.0.0'}
         </div>
@@ -851,6 +849,8 @@ export default function LegalPage() {
           {tabs.map((t) => (
             <button
               key={t.id}
+              type="button"
+              aria-current={tab === t.id ? 'page' : undefined}
               onClick={() => setTab(t.id)}
               className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium border transition-all duration-200 ${
                 tab === t.id
@@ -858,9 +858,9 @@ export default function LegalPage() {
                   : 'bg-white/[.03] border-white/11 text-slate-400 hover:border-blue-500/35 hover:text-blue-300 hover:bg-blue-500/7'
               }`}
             >
-              <span>{t.emoji}</span>
+              <span aria-hidden>{t.emoji}</span>
               <span>{t.label}</span>
-              <span className={`text-[10px] font-mono px-1.5 py-0.5 rounded ${tab === t.id ? 'bg-blue-500/25 text-blue-300' : 'bg-white/8 text-slate-600'}`}>
+              <span className={`text-xs font-mono px-1.5 py-0.5 rounded ${tab === t.id ? 'bg-blue-500/25 text-blue-300' : 'bg-white/8 text-slate-400'}`}>
                 {t.num}
               </span>
             </button>
@@ -883,15 +883,15 @@ export default function LegalPage() {
             <Image src="/images/logo-r.png" alt="Riskeep" width={28} height={28} className="rounded-lg group-hover:scale-105 transition-transform" />
             <span className="text-white font-bold">Riskeep</span>
           </Link>
-          <nav className="flex gap-6 text-sm text-slate-500">
+          <nav className="flex gap-6 text-sm text-slate-400">
             <Link href="/#features" className="hover:text-slate-300 transition-colors">{t.legal.legalFooterFunctions}</Link>
             <Link href="/#pricing"  className="hover:text-slate-300 transition-colors">{t.legal.legalFooterPricing}</Link>
             <Link href="/legal"     className="text-slate-400 hover:text-slate-300 transition-colors">{t.legal.legalFooterLegal}</Link>
             <Link href="/login"     className="hover:text-slate-300 transition-colors">{t.legal.legalFooterAccount}</Link>
           </nav>
-          <p className="text-xs text-slate-600">© {new Date().getFullYear()} Riskeep. {t.legal.legalFooterRights}</p>
+          <p className="text-xs text-slate-400">© {new Date().getFullYear()} Riskeep. {t.legal.legalFooterRights}</p>
         </div>
-        <p className="mt-6 text-center text-xs text-slate-700 max-w-xl mx-auto">
+        <p className="mt-6 text-center text-xs text-slate-400 max-w-xl mx-auto">
           {t.legal.legalFooterDisclaimer}
         </p>
       </footer>

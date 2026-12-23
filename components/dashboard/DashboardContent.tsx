@@ -239,13 +239,13 @@ function ARIAActivityPanel({ isActive }: { isActive: boolean }) {
 
       {/* Header */}
       <div className="flex items-center justify-between mb-4">
-        <div className="flex items-center gap-2 text-[11px] font-mono text-slate-500 uppercase tracking-widest">
+        <div className="flex items-center gap-2 text-xs font-mono text-slate-400 uppercase tracking-widest">
           <Activity className="w-3.5 h-3.5 text-cyan-400"/>
           ARIA · {hasReal ? 'Mis operaciones' : 'Actividad'}
         </div>
         <div className="flex items-center gap-1.5">
           {isActive ? (
-            <div className="flex items-center gap-1.5 text-[10px] font-mono text-green-500 bg-green-500/10 px-2 py-0.5 rounded-full border border-green-500/20">
+            <div className="flex items-center gap-1.5 text-xs font-mono text-green-500 bg-green-500/10 px-2 py-0.5 rounded-full border border-green-500/20">
               <span className="relative flex h-1.5 w-1.5">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-500 opacity-75"/>
                 <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-green-500"/>
@@ -253,7 +253,7 @@ function ARIAActivityPanel({ isActive }: { isActive: boolean }) {
               EN VIVO
             </div>
           ) : (
-            <span className="text-[10px] font-mono text-slate-600 bg-slate-800/60 px-2 py-0.5 rounded-full border border-white/6">
+            <span className="text-xs font-mono text-slate-400 bg-slate-800/60 px-2 py-0.5 rounded-full border border-white/6">
               {hasReal ? 'REAL' : 'DEMO'}
             </span>
           )}
@@ -274,7 +274,7 @@ function ARIAActivityPanel({ isActive }: { isActive: boolean }) {
                 : 'border-transparent bg-transparent'
             }`}
           >
-            <span className={`text-[9px] font-mono font-bold px-1.5 py-0.5 rounded flex-shrink-0 ${
+            <span className={`text-xs font-mono font-bold px-1.5 py-0.5 rounded flex-shrink-0 ${
               s.action === 'BUY'
                 ? 'bg-green-500/15 text-green-500 border border-green-500/20'
                 : 'bg-red-500/15    text-red-400    border border-red-500/20'
@@ -287,12 +287,12 @@ function ARIAActivityPanel({ isActive }: { isActive: boolean }) {
               {s.pnl}
             </span>
 
-            <span className="text-[10px] text-slate-600 font-mono w-8 text-right">{s.time}</span>
+            <span className="text-xs text-slate-400 font-mono w-8 text-right">{s.time}</span>
           </div>
         ))}
 
         {hasReal && signals.length === 0 && (
-          <p className="text-center text-xs text-slate-600 py-4">
+          <p className="text-center text-xs text-slate-400 py-4">
             Sin operaciones registradas aún
           </p>
         )}
@@ -323,13 +323,13 @@ function ARIAActivityPanel({ isActive }: { isActive: boolean }) {
           <div key={label} className="flex flex-col items-center gap-1 py-1">
             <Icon className={`w-3 h-3 ${color} opacity-60`}/>
             <div className={`text-sm font-mono font-bold tabular-nums ${color}`}>{value}</div>
-            <div className="text-[9px] text-slate-600 uppercase tracking-wide">{label}</div>
+            <div className="text-xs text-slate-400 uppercase tracking-wide">{label}</div>
           </div>
         ))}
       </div>
 
       {!hasReal && (
-        <p className="text-center text-[9px] text-slate-700 mt-2">
+        <p className="text-center text-xs text-slate-400 mt-2">
           Los datos reales aparecerán cuando ARIA registre operaciones
         </p>
       )}
@@ -364,7 +364,7 @@ function PlanProgress({ periodEnd, plan }: { periodEnd: string | null; plan: str
 
   return (
     <div className="mt-3 space-y-1.5">
-      <div className="flex justify-between text-[11px] text-[#6b768b] font-mono">
+      <div className="flex justify-between text-xs text-[#6b768b] font-mono">
         <span>Periodo activo</span>
         <span className="text-amber-400">{remaining}% restante</span>
       </div>
@@ -417,7 +417,7 @@ export default function DashboardContent({
             <span className="font-heading text-white font-bold text-lg tracking-tight">Riskeep</span>
           </Link>
           <form action="/api/auth/logout" method="POST">
-            <button type="submit" className="flex items-center gap-2 text-sm text-slate-500 hover:text-white transition-colors cursor-pointer group">
+            <button type="submit" className="flex items-center gap-2 text-sm text-slate-400 hover:text-white transition-colors cursor-pointer group">
               <LogOut className="w-4 h-4 group-hover:-translate-x-0.5 transition-transform"/>
               {t.dashboard.logout}
             </button>
@@ -459,7 +459,7 @@ export default function DashboardContent({
 
                 <div>
                   <div className="font-heading text-white font-semibold">{name}</div>
-                  <div className="text-slate-500 text-sm">{email}</div>
+                  <div className="text-slate-400 text-sm">{email}</div>
                 </div>
               </div>
 
@@ -474,12 +474,12 @@ export default function DashboardContent({
               {[
                 { icon: Shield,   label: 'Protección', value: 'Activa',   color: 'text-green-500' },
                 { icon: Cpu,      label: 'Motor ARIA',  value: 'v2.4.1',  color: 'text-cyan-400'    },
-                { icon: BarChart2, label: 'Modo',       value: isActive ? 'Live' : 'Demo', color: isActive ? 'text-blue-400' : 'text-slate-500' },
+                { icon: BarChart2, label: 'Modo',       value: isActive ? 'Live' : 'Demo', color: isActive ? 'text-blue-400' : 'text-slate-400' },
               ].map(({ icon: Icon, label, value, color }) => (
                 <div key={label} className="flex flex-col items-center gap-0.5 py-1">
                   <Icon className={`w-3.5 h-3.5 ${color} mb-0.5`}/>
                   <div className={`text-xs font-mono font-semibold ${color}`}>{value}</div>
-                  <div className="text-[9px] text-slate-600 uppercase tracking-wide">{label}</div>
+                  <div className="text-xs text-slate-400 uppercase tracking-wide">{label}</div>
                 </div>
               ))}
             </div>
@@ -493,7 +493,7 @@ export default function DashboardContent({
               ? 'border-blue-500/20 bg-gradient-to-br from-blue-500/5 to-cyan-500/3'
               : 'border-white/8 bg-white/[0.025]'
           }`}>
-            <div className="flex items-center gap-2 text-[11px] font-mono text-slate-500 uppercase tracking-widest mb-4">
+            <div className="flex items-center gap-2 text-xs font-mono text-slate-400 uppercase tracking-widest mb-4">
               <CreditCard className="w-3.5 h-3.5"/>
               {t.dashboard.subscriptionLabel}
             </div>
@@ -586,7 +586,7 @@ export default function DashboardContent({
         {/* ── DOWNLOADS ────────────────────────────────────────── */}
         <AnimCard delay={340}>
           <div className="p-5 rounded-2xl border border-white/8 bg-white/[0.025] backdrop-blur-sm space-y-4">
-            <div className="flex items-center gap-2 text-[11px] font-mono text-slate-500 uppercase tracking-widest">
+            <div className="flex items-center gap-2 text-xs font-mono text-slate-400 uppercase tracking-widest">
               <Download className="w-3.5 h-3.5"/>
               {t.dashboard.downloadLabel}
             </div>
@@ -608,7 +608,7 @@ export default function DashboardContent({
                 >
                   <Icon className={`w-6 h-6 ${color} group-hover:scale-110 transition-transform duration-200`}/>
                   <span className="text-xs text-white font-medium">{label}</span>
-                  <span className="text-[10px] text-slate-600 font-mono">v{ariaVersion}</span>
+                  <span className="text-xs text-slate-400 font-mono">v{ariaVersion}</span>
                 </a>
               ))}
             </div>
@@ -623,7 +623,7 @@ export default function DashboardContent({
                 <FileText className="w-4 h-4 text-amber-400 flex-shrink-0"/>
                 <div className="flex-1 min-w-0">
                   <div className="text-sm text-white group-hover:text-amber-300 transition-colors">{t.dashboard.downloadGuide}</div>
-                  <div className="text-xs text-slate-500 truncate">{t.dashboard.downloadGuideDesc}</div>
+                  <div className="text-xs text-slate-400 truncate">{t.dashboard.downloadGuideDesc}</div>
                 </div>
                 <ChevronRight className="w-4 h-4 text-amber-500/40 group-hover:text-amber-400 group-hover:translate-x-0.5 transition-all"/>
               </a>
