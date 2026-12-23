@@ -50,7 +50,7 @@ function AnimatedNumber({ stat, started, index }: { stat: Stat; started: boolean
       <div className="text-3xl sm:text-4xl font-heading font-bold bg-gradient-to-r from-amber-400 to-amber-300 bg-clip-text text-transparent tabular-nums">
         {stat.prefix}{display}{stat.suffix}
       </div>
-      <div className="text-sm text-slate-500">{stat.label}</div>
+      <div className="text-sm text-slate-400">{stat.label}</div>
     </div>
   )
 }

@@ -23,19 +23,19 @@ export default function Footer() {
                 <Image src="/images/logo-r.png" alt="Riskeep" width={32} height={32} className="rounded-lg group-hover:scale-105 transition-transform shadow-md shadow-blue-500/20" />
               <span className="font-heading text-[#dbe6fe] font-bold text-lg tracking-tight">Riskeep</span>
             </Link>
-            <p className="text-sm text-[#7d87a3] leading-relaxed max-w-xs">
+            <p className="text-sm text-slate-300 leading-relaxed max-w-xs">
               {t.footer.description}
             </p>
             {/* Bitget badge */}
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-white/8 bg-white/3">
               <span className="w-1.5 h-1.5 rounded-full bg-green-500"/>
-              <span className="text-xs text-[#7d87a3]">{t.hero.compatible} <span className="text-[#dbe6fe]">Bitget</span></span>
+              <span className="text-xs text-slate-300">{t.hero.compatible} <span className="text-[#dbe6fe]">Bitget</span></span>
             </div>
           </div>
 
           {/* Col 2: Nav links */}
           <div className="space-y-3">
-            <p className="text-[10px] font-mono uppercase tracking-[0.18em] text-[#6b7ba6]">{t.footer.navLabel}</p>
+            <p className="text-xs font-mono uppercase tracking-[0.18em] text-[#6b7ba6]">{t.footer.navLabel}</p>
             <nav className="flex flex-col gap-2">
               {[
                 { href: '/aria',             label: t.footer.aria      },
@@ -46,7 +46,7 @@ export default function Footer() {
                 { href: '/legal',    label: t.footer.legal     },
                 { href: '/login',    label: t.footer.myAccount },
               ].map(({ href, label }) => (
-                <Link key={href} href={href} className="text-sm text-[#7d87a3] hover:text-[#dbe6fe] transition-colors w-fit">
+                <Link key={href} href={href} className="text-sm text-slate-300 hover:text-[#dbe6fe] transition-colors w-fit">
                   {label}
                 </Link>
               ))}
@@ -55,13 +55,13 @@ export default function Footer() {
 
           {/* Col 3: Contact + Social */}
           <div className="space-y-3">
-            <p className="text-[10px] font-mono uppercase tracking-[0.18em] text-[#6b7ba6]">{t.footer.contact}</p>
-            <a href="mailto:support@riskeep.com" className="text-sm text-[#7d87a3] hover:text-[#dbe6fe] transition-colors block w-fit">
+            <p className="text-xs font-mono uppercase tracking-[0.18em] text-[#6b7ba6]">{t.footer.contact}</p>
+            <a href="mailto:support@riskeep.com" className="text-sm text-slate-300 hover:text-[#dbe6fe] transition-colors block w-fit">
               support@riskeep.com
             </a>
             <div className="flex items-center gap-3 pt-1">
               <a href="https://www.instagram.com/riskeep.app" target="_blank" rel="noopener noreferrer"
-                 className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-white/8 bg-white/3 text-xs text-[#7d87a3] hover:text-[#dbe6fe] hover:border-white/16 transition-all">
+                 className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-white/8 bg-white/3 text-xs text-slate-300 hover:text-[#dbe6fe] hover:border-white/16 transition-all">
                 <Instagram className="w-3 h-3"/>
                 Instagram
               </a>

@@ -75,7 +75,7 @@ export default function Pricing() {
     <section
       id="pricing"
       ref={sectionRef}
-      className="py-14 px-6 relative transition-colors duration-1000"
+      className="py-10 sm:py-14 px-6 relative transition-colors duration-1000"
       style={{
         backgroundColor: inView ? 'rgba(13,18,32,1)' : 'transparent',
       }}
@@ -91,7 +91,7 @@ export default function Pricing() {
       <div className="max-w-4xl mx-auto relative">
         <AnimateIn className="text-center mb-10 space-y-3">
           <SectionChip color="amber">{t.pricing.chip}</SectionChip>
-          <h2 className="font-heading text-4xl sm:text-5xl font-bold text-white">{t.pricing.title}</h2>
+          <h2 className="font-heading text-3xl sm:text-5xl font-bold text-white">{t.pricing.title}</h2>
           <p className="text-slate-400 text-lg">{t.pricing.subtitle}</p>
         </AnimateIn>
 
@@ -109,7 +109,7 @@ export default function Pricing() {
             >
               {b === 'monthly' ? t.pricing.monthly : t.pricing.yearly}
               {b === 'yearly' && billing !== 'yearly' && (
-                <Badge variant="green" className="text-[10px] py-0.5 px-2">-35%</Badge>
+                <Badge variant="green" className="text-xs py-0.5 px-2">-35%</Badge>
               )}
             </button>
           ))}
@@ -144,14 +144,14 @@ export default function Pricing() {
             <div className="flex items-end gap-2 mb-1">
               <span className="font-heading text-5xl font-bold text-white">{price}€</span>
               <span className="text-slate-400 mb-2 text-lg">{period}</span>
-              <span className="text-slate-500 text-lg line-through mb-2">{regularPrice}€</span>
+              <span className="text-slate-400 text-lg line-through mb-2">{regularPrice}€</span>
             </div>
 
             {savings && (
               <p className="text-green-500 text-sm font-medium mb-2">{savings}</p>
             )}
             {!savings && <div className="mb-2" />}
-            <p className="text-slate-500 text-xs leading-relaxed mb-6">{launchNote}</p>
+            <p className="text-slate-400 text-xs leading-relaxed mb-6">{launchNote}</p>
 
             {SUBSCRIPTIONS_OPEN ? (
               <Button size="lg" className="w-full" loading={loading} onClick={handleSubscribe}>
@@ -171,7 +171,7 @@ export default function Pricing() {
           </div>
 
           <div className="relative px-8 pb-8 lg:p-8 lg:py-10 flex flex-col justify-center border-t border-white/8 lg:border-t-0">
-            <p className="text-[11px] font-mono uppercase tracking-[0.18em] text-slate-500 mb-4 mt-6 lg:mt-0">
+            <p className="text-xs font-mono uppercase tracking-[0.18em] text-slate-400 mb-4 mt-6 lg:mt-0">
               {t.pricing.includesLabel}
             </p>
             <ul className="space-y-3">
@@ -185,7 +185,7 @@ export default function Pricing() {
           </div>
         </div>
 
-        <p className="text-center text-xs text-slate-500 mt-6">
+        <p className="text-center text-xs text-slate-400 mt-6">
           {SUBSCRIPTIONS_OPEN ? t.pricing.footerNote : t.pricing.comingSoon.footerNote}
         </p>
       </div>

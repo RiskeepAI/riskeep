@@ -12,31 +12,31 @@ const STEPS = [
     Icon:    KeyRound,
     num:     '01',
     accent:  '#F59E0B',
-    border:  'border-amber-500/25',
-    bg:      'bg-amber-500/8',
-    iconBg:  'bg-amber-500/12 border-amber-500/20',
-    text:    'text-amber-400',
-    glow:    'hover:shadow-[0_8px_40px_rgba(245,158,11,0.12)]',
+    border:  'border-white/10',
+    bg:      'bg-white/[0.03]',
+    iconBg:  'bg-green-500/10 border-green-500/20',
+    text:    'text-green-400',
+    glow:    '',
   },
   {
     Icon:    SlidersHorizontal,
     num:     '02',
     accent:  '#8B5CF6',
-    border:  'border-violet-500/25',
-    bg:      'bg-violet-500/8',
-    iconBg:  'bg-violet-500/12 border-violet-500/20',
-    text:    'text-violet-400',
-    glow:    'hover:shadow-[0_8px_40px_rgba(139,92,246,0.12)]',
+    border:  'border-white/10',
+    bg:      'bg-white/[0.03]',
+    iconBg:  'bg-green-500/10 border-green-500/20',
+    text:    'text-green-400',
+    glow:    '',
   },
   {
     Icon:    BotMessageSquare,
     num:     '03',
     accent:  '#22D3EE',
-    border:  'border-cyan-500/25',
-    bg:      'bg-cyan-500/8',
-    iconBg:  'bg-cyan-500/12 border-cyan-500/20',
-    text:    'text-cyan-400',
-    glow:    'hover:shadow-[0_8px_40px_rgba(34,211,238,0.12)]',
+    border:  'border-white/10',
+    bg:      'bg-white/[0.03]',
+    iconBg:  'bg-green-500/10 border-green-500/20',
+    text:    'text-green-400',
+    glow:    '',
   },
 ]
 
@@ -104,7 +104,7 @@ function StepCard({
         <p className="text-slate-400 text-sm leading-relaxed mb-4">{s.desc}</p>
 
         <span
-          className={`inline-block px-2.5 py-1 rounded-lg border ${m.iconBg} ${m.text} text-[10px] font-mono`}
+          className={`inline-block px-2.5 py-1 rounded-lg border ${m.iconBg} ${m.text} text-xs font-mono`}
         >
           {s.tag}
         </span>
@@ -123,7 +123,7 @@ export default function HowItWorks() {
   ]
 
   return (
-    <section id="how-it-works" className="py-14 px-6 relative overflow-hidden">
+    <section id="how-it-works" className="py-10 sm:py-14 px-6 relative overflow-hidden">
       {/* Background accent */}
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[300px] bg-amber-500/4 rounded-full blur-[100px]"/>
@@ -132,12 +132,12 @@ export default function HowItWorks() {
       {/* Header — unificado móvil y desktop */}
       <AnimateIn className="text-center mb-10 space-y-3 max-w-6xl mx-auto">
         <SectionChip color="amber">{t.how.chip}</SectionChip>
-        <h2 className="font-heading text-4xl sm:text-5xl font-bold text-white">{t.how.title}</h2>
+        <h2 className="font-heading text-3xl sm:text-5xl font-bold text-white">{t.how.title}</h2>
         <p className="max-w-xl mx-auto text-slate-400 text-lg">{t.how.subtitle}</p>
       </AnimateIn>
 
       {/* ── Cards ── */}
-      <div className="max-w-6xl mx-auto px-6 pb-10 relative">
+      <div className="max-w-6xl mx-auto md:px-6 md:pb-10 relative">
         {/* Desktop: step cards with IntersectionObserver */}
         <div className="hidden md:flex relative flex-row gap-0">
           {steps.map((s, i) => {
@@ -170,7 +170,7 @@ export default function HowItWorks() {
                 animation={i === 0 ? 'fade-right' : i === 1 ? 'zoom-in' : 'fade-left'}
               >
                 <div
-                  className={`h-full p-6 rounded-2xl border ${m.border} ${m.bg} ${m.glow}
+                  className={`h-full p-5 rounded-2xl border ${m.border} ${m.bg} ${m.glow}
                     transition-all duration-300 cursor-default group relative overflow-hidden`}
                 >
                   <span
@@ -179,13 +179,13 @@ export default function HowItWorks() {
                     {m.num}
                   </span>
                   <div
-                    className={`inline-flex p-3 rounded-xl border ${m.iconBg} mb-5 group-hover:scale-110 transition-transform duration-300`}
+                    className={`hidden transition-transform duration-300`}
                   >
                     <m.Icon className={`w-5 h-5 ${m.text}`} />
                   </div>
                   <h3 className="font-heading text-white font-bold text-lg mb-2 group-hover:opacity-90">{s.title}</h3>
-                  <p className="text-slate-400 text-sm leading-relaxed mb-4">{s.desc}</p>
-                  <span className={`inline-block px-2.5 py-1 rounded-lg border ${m.iconBg} ${m.text} text-[10px] font-mono`}>
+                  <p className="text-slate-400 text-sm leading-relaxed mb-3">{s.desc}</p>
+                  <span className={`inline-block px-2.5 py-1 rounded-lg border ${m.iconBg} ${m.text} text-xs font-mono`}>
                     {s.tag}
                   </span>
                 </div>
@@ -195,7 +195,7 @@ export default function HowItWorks() {
         </div>
 
         {/* Bottom strip */}
-        <AnimateIn delay={400} className="mt-10">
+        <AnimateIn delay={400} className="mt-10 hidden md:block">
           <div className="flex items-center justify-center gap-2 p-4 rounded-2xl border border-white/6 bg-white/[0.02]">
             <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse flex-shrink-0"/>
             <p className="text-sm text-slate-400 text-center">

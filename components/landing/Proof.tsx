@@ -48,7 +48,7 @@ function CurveChart({ trainLabel, testLabel, locale }: { trainLabel: string; tes
         <g key={v}>
           <line x1={PAD.l} x2={W - PAD.r} y1={y(v)} y2={y(v)}
             stroke={v === 0 ? 'rgba(255,255,255,0.18)' : 'rgba(255,255,255,0.05)'} strokeDasharray={v === 0 ? '0' : '3 4'} />
-          <text x={PAD.l - 8} y={y(v) + 4} textAnchor="end" className="fill-slate-500 text-[20px] sm:text-[11px]" fontFamily="var(--font-mono)">
+          <text x={PAD.l - 8} y={y(v) + 4} textAnchor="end" className="fill-slate-500 text-[20px] sm:text-xs" fontFamily="var(--font-mono)">
             {v > 0 ? `+${v}` : v}R
           </text>
         </g>
@@ -68,7 +68,7 @@ function CurveChart({ trainLabel, testLabel, locale }: { trainLabel: string; tes
       {/* Eje X: inicio, corte y final */}
       {[0, splitIdx, n - 1].map((i, k) => (
         <text key={k} x={x(i)} y={H - 8} textAnchor={k === 0 ? 'start' : k === 2 ? 'end' : 'middle'}
-          className="fill-slate-500 text-[20px] sm:text-[11px]" fontFamily="var(--font-mono)">
+          className="fill-slate-500 text-[20px] sm:text-xs" fontFamily="var(--font-mono)">
           {fmtDate(BACKTEST_CURVE[i][0])}
         </text>
       ))}
@@ -100,13 +100,13 @@ export default function Proof() {
   ]
 
   return (
-    <section id="transparency" className="py-16 px-6 relative overflow-hidden">
+    <section id="transparency" className="py-10 sm:py-16 px-6 relative overflow-hidden">
       <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[900px] h-[380px] bg-green-500/4 rounded-full blur-[130px] pointer-events-none" />
 
       <div className="max-w-6xl mx-auto relative">
         <AnimateIn className="text-center mb-10 space-y-3">
           <SectionChip color="green">{t.proof.chip}</SectionChip>
-          <h2 className="font-heading text-4xl sm:text-5xl font-bold text-white">{t.proof.title}</h2>
+          <h2 className="font-heading text-3xl sm:text-5xl font-bold text-white">{t.proof.title}</h2>
           <p className="max-w-2xl mx-auto text-slate-400 text-lg">{t.proof.subtitle}</p>
         </AnimateIn>
 
@@ -115,20 +115,20 @@ export default function Proof() {
           <AnimateIn delay={60} animation="scale-up" className="lg:col-span-3">
             <div className="h-full rounded-2xl border border-white/8 bg-white/[0.02] p-5 sm:p-6">
               <h3 className="font-heading text-white font-semibold text-base">{t.proof.chartTitle}</h3>
-              <p className="text-xs text-slate-500 mt-1 mb-4">{fill(t.proof.chartSub)}</p>
+              <p className="text-xs text-slate-400 mt-1 mb-4">{fill(t.proof.chartSub)}</p>
               <CurveChart trainLabel={t.proof.trainLabel} testLabel={t.proof.testLabel} locale={locale} />
               <div className="grid grid-cols-2 gap-3 mt-4 text-xs font-mono">
                 <div className="rounded-lg border border-white/8 bg-black/20 px-3 py-2 flex flex-wrap items-baseline justify-between gap-x-2">
-                  <span className="text-slate-500 text-[11px]">{t.proof.trainLabel}</span>
+                  <span className="text-slate-400 text-xs">{t.proof.trainLabel}</span>
                   <span className="text-slate-200">+{num(BACKTEST.trainR)}R</span>
                 </div>
                 <div className="rounded-lg border border-cyan-500/20 bg-cyan-500/5 px-3 py-2 flex flex-wrap items-baseline justify-between gap-x-2">
-                  <span className="text-cyan-300/80 text-[11px]">{t.proof.testLabel}</span>
+                  <span className="text-cyan-300/80 text-xs">{t.proof.testLabel}</span>
                   <span className="text-cyan-200">+{num(BACKTEST.testR)}R</span>
                 </div>
               </div>
-              <p className="flex gap-2 text-xs text-slate-500 leading-relaxed mt-4">
-                <Info className="w-3.5 h-3.5 mt-0.5 flex-shrink-0 text-slate-500" />
+              <p className="flex gap-2 text-xs text-slate-400 leading-relaxed mt-4">
+                <Info className="w-3.5 h-3.5 mt-0.5 flex-shrink-0 text-slate-400" />
                 <span><strong className="text-slate-300 font-medium">{t.proof.rExplainTitle}</strong> {t.proof.rExplain}</span>
               </p>
             </div>
@@ -141,7 +141,7 @@ export default function Proof() {
                 <div key={m.l} className="rounded-2xl border border-white/8 bg-[#040e1f] p-4">
                   <div className={`font-heading font-bold text-2xl tabular-nums ${m.c}`}>{m.v}</div>
                   <div className="text-xs text-slate-400 mt-1 leading-snug">{m.l}</div>
-                  {m.sub && <div className="text-[10px] font-mono text-slate-600 mt-0.5">{m.sub}</div>}
+                  {m.sub && <div className="text-xs font-mono text-slate-400 mt-0.5">{m.sub}</div>}
                 </div>
               ))}
             </div>
@@ -165,7 +165,7 @@ export default function Proof() {
           <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 rounded-2xl border border-amber-500/20 bg-amber-500/[0.04] px-5 py-4">
             <ShieldAlert className="w-5 h-5 text-amber-400 flex-shrink-0" />
             <p className="text-xs text-slate-400 leading-relaxed flex-1">{t.proof.disclaimer}</p>
-            <span className="text-[11px] font-mono text-slate-500 sm:whitespace-nowrap">{t.proof.reproduce}</span>
+            <span className="text-xs font-mono text-slate-400 sm:whitespace-nowrap">{t.proof.reproduce}</span>
           </div>
         </AnimateIn>
       </div>

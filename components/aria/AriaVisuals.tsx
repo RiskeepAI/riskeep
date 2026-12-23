@@ -42,7 +42,7 @@ export function HeroShot({ children, floats }: { children: React.ReactNode; floa
   const p = useScrollProgress(ref, (r, vh) => (vh * 0.95 - r.top) / (vh * 0.75))
   const icons: LucideIcon[] = [ShieldCheck, CheckCircle2, Activity]
   const pos = [
-    'left-0 -translate-x-1/3 top-[18%]',
+    'left-0 -translate-x-1/2 top-[54%]',
     'right-0 translate-x-1/4 top-[44%]',
     'left-[12%] -bottom-5',
   ]

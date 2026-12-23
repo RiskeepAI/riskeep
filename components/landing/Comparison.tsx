@@ -9,14 +9,14 @@ export default function Comparison() {
   const t = useT()
 
   return (
-    <section className="py-20 px-6 relative overflow-hidden">
+    <section className="py-10 sm:py-20 px-6 relative overflow-hidden">
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[400px] bg-amber-500/4 rounded-full blur-[120px] pointer-events-none" />
 
       <div className="max-w-4xl mx-auto relative">
 
         <AnimateIn className="text-center mb-10 space-y-3">
           <SectionChip color="amber">{t.comparison.chip}</SectionChip>
-          <h2 className="font-heading text-4xl sm:text-5xl font-bold text-white">
+          <h2 className="font-heading text-3xl sm:text-5xl font-bold text-white">
             {t.comparison.title}
           </h2>
           <p className="max-w-xl mx-auto text-slate-400 text-lg">
@@ -29,7 +29,7 @@ export default function Comparison() {
 
             {/* Header */}
             <div className="grid grid-cols-2 sm:grid-cols-3 bg-white/5 border-b border-white/8">
-              <div className="hidden sm:block px-5 py-4 text-xs font-mono text-slate-500 uppercase tracking-widest">
+              <div className="hidden sm:block px-5 py-4 text-xs font-mono text-slate-400 uppercase tracking-widest">
                 {t.comparison.colFeature}
               </div>
               <div className="px-4 sm:px-5 py-4 text-center sm:border-l border-white/8">
@@ -50,7 +50,7 @@ export default function Comparison() {
             {t.comparison.rows.map((row, i) => (
               <div
                 key={row.feature}
-                className={`grid grid-cols-2 sm:grid-cols-3 border-b border-white/6 last:border-0 transition-colors hover:bg-white/[0.025] ${
+                className={`${i > 4 ? 'hidden sm:grid' : 'grid'} grid-cols-2 sm:grid-cols-3 border-b border-white/6 last:border-0 transition-colors hover:bg-white/[0.025] ${
                   i % 2 === 0 ? '' : 'bg-white/[0.015]'
                 }`}
               >
@@ -82,7 +82,7 @@ export default function Comparison() {
           >
             {t.comparison.ctaButton}
           </a>
-          <p className="mt-3 text-xs text-slate-600">{t.comparison.ctaSub}</p>
+          <p className="mt-3 text-xs text-slate-400">{t.comparison.ctaSub}</p>
         </AnimateIn>
 
       </div>

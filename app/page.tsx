@@ -9,6 +9,7 @@ import GlobalBackground from '@/components/ui/GlobalBackground'
 // with the hero. See RENDIMIENTO.md for the before/after measurements.
 const Ticker      = dynamic(() => import('@/components/landing/Ticker'))
 const Stats       = dynamic(() => import('@/components/landing/Stats'))
+const Markets     = dynamic(() => import('@/components/landing/Markets'))
 const HowItWorks  = dynamic(() => import('@/components/landing/HowItWorks'))
 const Proof       = dynamic(() => import('@/components/landing/Proof'))
 const Features    = dynamic(() => import('@/components/landing/Features'))
@@ -53,11 +54,13 @@ export default function LandingPage() {
         <div className="section-divider" />
         <Stats />
         <div className="section-divider" />
+        <Markets />
+        <div className="section-divider" />
+        <Features />
+        <div className="section-divider" />
         <HowItWorks />
         <div className="section-divider" />
         <Proof />
-        <div className="section-divider" />
-        <Features />
         <div className="section-divider" />
         <Comparison />
         <div className="section-divider" />

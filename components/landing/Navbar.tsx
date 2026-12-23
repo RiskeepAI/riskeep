@@ -84,11 +84,11 @@ export default function Navbar() {
 
   const NAV_LINKS = [
     { href: '/aria',                 label: t.nav.aria     },
+    { href: `${home}#markets`,      label: t.nav.markets  },
     { href: `${home}#features`,     label: t.nav.features },
     { href: `${home}#transparency`, label: t.nav.results  },
     { href: `${home}#pricing`,      label: t.nav.pricing  },
     { href: `${home}#faq`,          label: t.nav.faq      },
-    { href: '/legal',               label: t.nav.legal    },
   ]
 
   return (

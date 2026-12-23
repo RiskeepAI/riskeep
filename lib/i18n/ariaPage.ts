@@ -26,11 +26,11 @@ const es = {
     ['app', 'La app'],
     ['no-hace', 'Lo que no hace'],
   ] as ReadonlyArray<readonly [string, string]>,
-  heroCaption: 'Panel en modo Avanzado, con cuenta demo: estrategia activa, régimen de BTC, votos por mercado, tarjeta «Hoy» y posiciones abiertas.',
+  heroCaption: 'Panel de ARIA en modo Sencillo, con cuenta demo: capital, resultado del día, eventos, estrategia activa y posiciones.',
   demoNote: 'Capturas de una instalación de prueba con precios reales de Bitget; capital y operaciones de ejemplo.',
 
   tocLabel: 'En esta página',
-  floats: ['Stop puesto en Bitget', 'SOL/USDT · +1,68R', 'Freno por eventos activo'],
+  floats: ['Stop puesto en Bitget', 'BTC/USDT · +1,05R', 'Eventos del día a la vista'],
 
   /* ── R, ejemplo y calculadora ── */
   rTitle: '¿Qué es una R?',
@@ -182,10 +182,10 @@ const es = {
   /* ── App ── */
   appChip: 'La app',
   appTitle: 'Un recorrido por ARIA',
-  appSub: 'Es una app nativa para Mac y Windows: se abre en su propia ventana y todo se queda en tu equipo. Si esa ventana no pudiera abrirse, ARIA abre el mismo panel en tu navegador. El modo Sencillo enseña tu dinero, tus posiciones y lo que ha hecho ARIA; el Avanzado, que es el de estas capturas, lo enseña todo.',
+  appSub: 'Es una app nativa para Mac y Windows: se abre en su propia ventana y todo se queda en tu equipo. Si esa ventana no pudiera abrirse, ARIA abre el mismo panel en tu navegador. El modo Sencillo enseña tu dinero, tus posiciones y lo que ha hecho ARIA; el Avanzado lo enseña todo. Aquí, Panel y Mercados salen en Sencillo y el resto en Avanzado.',
   shots: [
-    { k: 'panel', t: 'Panel', d: 'La estrategia activa, el régimen de BTC, los votos de cada mercado, «Hoy» y tus posiciones.' },
-    { k: 'mercados', t: 'Mercados', d: 'Todas las clases, su modo y el camino a dinero real; el calendario de eventos con el freno activo.' },
+    { k: 'panel', t: 'Panel', d: 'Modo Sencillo: tu capital, el resultado del día, los eventos que te afectan, tus posiciones y lo que ha hecho ARIA.' },
+    { k: 'mercados', t: 'Mercados', d: 'Modo Sencillo: el precio de cada mercado, si sube, baja o no tiene tendencia, y tu posición.' },
     { k: 'mercados-clases', t: 'Mercados por clase', d: 'Cada mercado con su estrategia, precio, última lectura y posición. Resumen de IA por clase.' },
     { k: 'sombra', t: 'Sombra', d: 'Los modos en prueba frente al real, con su último análisis y sus posiciones simuladas.' },
     { k: 'centro-mercados', t: 'Centro de estrategia', d: 'Modo de análisis y, por clase: apagado, sombra o demo, estrategia y tope de posiciones.' },
@@ -246,11 +246,11 @@ const en: typeof es = {
     ['app', 'The app'],
     ['no-hace', 'What it doesn’t do'],
   ],
-  heroCaption: 'Home in Advanced mode, on a demo account: active strategy, BTC regime, per-market votes, the “Today” card and open positions.',
+  heroCaption: 'ARIA’s Home in Simple mode, on a demo account: capital, today’s result, events, active strategy and positions.',
   demoNote: 'Screenshots from a test install with live Bitget prices; sample capital and trades.',
 
   tocLabel: 'On this page',
-  floats: ['Stop placed on Bitget', 'SOL/USDT · +1.68R', 'Event guard on'],
+  floats: ['Stop placed on Bitget', 'BTC/USDT · +1.05R', 'Today’s events in sight'],
 
   rTitle: 'What is an R?',
   rBody:
@@ -394,10 +394,10 @@ const en: typeof es = {
 
   appChip: 'The app',
   appTitle: 'A tour of ARIA',
-  appSub: 'It’s a native app for Mac and Windows: it opens in its own window and everything stays on your machine. If that window can’t open, ARIA opens the same dashboard in your browser. Simple mode shows your money, your positions and what ARIA has done; Advanced, the one in these screenshots, shows everything.',
+  appSub: 'It’s a native app for Mac and Windows: it opens in its own window and everything stays on your machine. If that window can’t open, ARIA opens the same dashboard in your browser. Simple mode shows your money, your positions and what ARIA has done; Advanced shows everything. Here, Home and Markets are in Simple and the rest in Advanced.',
   shots: [
-    { k: 'panel', t: 'Home', d: 'Active strategy, BTC regime, each market’s votes, “Today” and your positions.' },
-    { k: 'mercados', t: 'Markets', d: 'Every class, its mode and path to real money; the event calendar with the guard on.' },
+    { k: 'panel', t: 'Home', d: 'Simple mode: your capital, today’s result, the events that affect you, your positions and what ARIA did.' },
+    { k: 'mercados', t: 'Markets', d: 'Simple mode: each market’s price, whether it’s going up, down or has no trend, and your position.' },
     { k: 'mercados-clases', t: 'Markets by class', d: 'Each market with its strategy, price, last reading and position. AI summary per class.' },
     { k: 'sombra', t: 'Shadow', d: 'Modes on trial against the real one, with their last analysis and simulated positions.' },
     { k: 'centro-mercados', t: 'Strategy Center', d: 'Analysis mode and, per class: off, shadow or demo, strategy and position cap.' },

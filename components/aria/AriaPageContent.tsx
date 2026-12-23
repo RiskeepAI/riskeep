@@ -17,10 +17,10 @@ import { BACKTEST } from '@/lib/data/backtest'
 import { WordReveal } from '@/components/ui/Motion'
 import { HeroShot, StickyToc, CycleTimeline, ExampleTrade, RiskCalc } from '@/components/aria/AriaVisuals'
 
-import panelEs from '@/public/images/aria/panel-es.webp'
-import panelEn from '@/public/images/aria/panel-en.webp'
-import mercadosEs from '@/public/images/aria/mercados-es.webp'
-import mercadosEn from '@/public/images/aria/mercados-en.webp'
+import panelEs from '@/public/images/aria/panel-sencillo-es.webp'
+import panelEn from '@/public/images/aria/panel-sencillo-en.webp'
+import mercadosEs from '@/public/images/aria/mercados-sencillo-es.webp'
+import mercadosEn from '@/public/images/aria/mercados-sencillo-en.webp'
 import clasesEs from '@/public/images/aria/mercados-clases-es.webp'
 import clasesEn from '@/public/images/aria/mercados-clases-en.webp'
 import sombraEs from '@/public/images/aria/sombra-es.webp'
@@ -42,7 +42,8 @@ import rSombraEn from '@/public/images/aria/recorte-sombra-en.webp'
 import rExplEs from '@/public/images/aria/recorte-explorador-es.webp'
 import rExplEn from '@/public/images/aria/recorte-explorador-en.webp'
 
-/* Capturas reales de ARIA 9.0 (2880×1720), una por idioma de la interfaz */
+/* Capturas reales de ARIA (2880×1720), una por idioma: Panel y Mercados, 9.4.2
+   en modo Sencillo; el resto, 9.0 en modo Avanzado */
 const SHOTS: Record<'es' | 'en', Record<string, StaticImageData>> = {
   es: { panel: panelEs, mercados: mercadosEs, 'mercados-clases': clasesEs, sombra: sombraEs,
         'centro-mercados': centroEs, 'centro-ia': iaEs, explorador: exploradorEs, diagnostico: diagEs },
