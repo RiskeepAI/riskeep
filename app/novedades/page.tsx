@@ -5,7 +5,7 @@ import GlobalBackground from '@/components/ui/GlobalBackground'
 import NovedadesContent from '@/components/novedades/NovedadesContent'
 
 const DESCRIPTION =
-  'Historial de versiones de ARIA explicado sin tecnicismos: varios mercados y eventos en la 9.0, Centro de estrategia y modos en sombra en la 8.2, la estrategia Tendencia 4h en la 8.1, y lo próximo.'
+  'Historial de versiones de ARIA explicado sin tecnicismos: modo Sencillo y cuentas más seguras en la 9.4, varios mercados y eventos en la 9.0, Centro de estrategia y modos en sombra en la 8.2, la estrategia Tendencia 4h en la 8.1, y lo próximo.'
 
 export const metadata: Metadata = {
   title: 'Novedades de ARIA',

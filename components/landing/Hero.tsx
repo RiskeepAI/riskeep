@@ -1,6 +1,5 @@
 'use client'
 
-import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import {
   ShieldCheck, TrendingUp, Sparkles, Play,
@@ -12,38 +11,6 @@ import AnimateIn from '@/components/ui/AnimateIn'
 import ParticleCanvas from '@/components/ui/ParticleCanvas'
 import { WordReveal, Tilt3D } from '@/components/ui/Motion'
 import { useT } from '@/lib/i18n/LanguageContext'
-
-/* ── Typing effect ────────────────────────────────────────── */
-function TypingWord({ words }: { words: string[] }) {
-  const [idx, setIdx]           = useState(0)
-  const [text, setText]         = useState('')
-  const [deleting, setDeleting] = useState(false)
-
-  useEffect(() => {
-    const word = words[idx] ?? ''
-    let timeout: ReturnType<typeof setTimeout>
-
-    if (!deleting && text === word) {
-      timeout = setTimeout(() => setDeleting(true), 2200)
-    } else if (deleting && text === '') {
-      setDeleting(false)
-      setIdx(i => (i + 1) % words.length)
-    } else {
-      timeout = setTimeout(() => {
-        setText(deleting ? word.slice(0, text.length - 1) : word.slice(0, text.length + 1))
-      }, deleting ? 40 : 70)
-    }
-
-    return () => clearTimeout(timeout)
-  }, [text, deleting, idx, words])
-
-  return (
-    <span className="bg-gradient-to-r from-amber-400 via-amber-300 to-yellow-300 bg-clip-text text-transparent">
-      {text}
-      <span className="animate-pulse text-amber-400">|</span>
-    </span>
-  )
-}
 
 /* ── ARIA Dashboard preview ───────────────────────────────────────────────
    Réplica estilizada del dashboard real de ARIA — sin cromo de ventana de
@@ -288,13 +255,49 @@ function DashboardPreview({ t, showRail = true }: { t: ReturnType<typeof useT>; 
   )
 }
 
+/* Versión para el móvil: el panel completo no se puede leer en 390 px, así
+   que solo salen el saldo, el resultado del día y las posiciones. */
+function MobilePreview({ t }: { t: ReturnType<typeof useT> }) {
+  return (
+    <div className="rounded-2xl border border-green-500/20 bg-[#040e1f] p-4 text-left shadow-2xl shadow-black/60">
+      <div className="flex items-center justify-between">
+        <span className="font-heading font-bold text-white">ARIA</span>
+        <span className="text-xs font-semibold px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-300 border border-amber-500/25">Demo</span>
+      </div>
+      <div className="grid grid-cols-2 gap-3 mt-4">
+        <div className="rounded-xl border border-white/8 bg-white/[0.03] p-3">
+          <div className="text-xs text-slate-400">{t.hero.dashCapital}</div>
+          <div className="text-xl font-bold text-white mt-1 tabular-nums">$2,450</div>
+        </div>
+        <div className="rounded-xl border border-white/8 bg-white/[0.03] p-3">
+          <div className="text-xs text-slate-400">{t.hero.dashPnlToday}</div>
+          <div className="text-xl font-bold text-green-400 mt-1 tabular-nums">+$84.20</div>
+        </div>
+      </div>
+      <div className="text-xs text-slate-400 mt-4 mb-2">{t.hero.dashOpenPos}</div>
+      <ul className="space-y-2">
+        {OPEN_POSITIONS.map(({ symbol, side, entry }) => (
+          <li key={symbol} className="flex items-center justify-between gap-3 rounded-xl border border-white/8 bg-white/[0.03] px-3 py-2.5">
+            <div>
+              <div className="text-sm font-semibold text-white">{symbol}</div>
+              <div className="text-xs text-slate-400">{t.hero.dashEntry} {entry}</div>
+            </div>
+            <span className={`text-xs font-semibold px-2 py-0.5 rounded-md border ${side === 'SHORT'
+              ? 'bg-red-500/15 text-red-300 border-red-500/30' : 'bg-green-500/15 text-green-300 border-green-500/30'}`}>{side}</span>
+          </li>
+        ))}
+      </ul>
+      <p className="text-xs text-slate-500 mt-3">{t.hero.exampleNote}</p>
+    </div>
+  )
+}
+
 /* ── Hero ─────────────────────────────────────────────────── */
 export default function Hero() {
   const t = useT()
 
-  // Number of words in headlinePrefix to stagger badge after them
-  const wordCount = t.hero.headlinePrefix.split(' ').length
-  const badgeDelay = wordCount * 80 + 200
+  // La insignia aparece cuando termina de entrar la primera línea del titular
+  const badgeDelay = t.hero.headline1.split(' ').length * 80 + 200
 
   return (
     <section className="relative min-h-screen px-6 overflow-hidden">
@@ -331,12 +334,12 @@ export default function Hero() {
               </Link>
             </div>
 
-            <h1 className="font-heading text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.1] tracking-tight">
+            <h1 className="font-heading text-4xl sm:text-5xl xl:text-[3.5rem] font-bold leading-[1.1] tracking-tight">
               <span className="text-white block">
-                <WordReveal text={t.hero.headlinePrefix} baseDelay={0} />
+                <WordReveal text={t.hero.headline1} baseDelay={0} />
               </span>
-              <span className="block mt-1 min-h-[1.2em]">
-                <TypingWord words={t.hero.typingWords} />
+              <span className="block mt-1 pb-1 text-balance bg-gradient-to-r from-amber-400 via-amber-300 to-yellow-300 bg-clip-text text-transparent">
+                {t.hero.headline2}
               </span>
             </h1>
 
@@ -356,7 +359,7 @@ export default function Hero() {
               </Link>
             </div>
 
-            <p className="text-[10px] text-[#6b7ba6] text-center lg:text-left">
+            <p className="text-xs text-slate-400 text-center lg:text-left">
               {t.hero.riskNote}
             </p>
 
@@ -393,7 +396,10 @@ export default function Hero() {
 
           {/* Mobile preview (simpler) */}
           <AnimateIn immediate animation="zoom-in" delay={100} className="lg:hidden w-full max-w-sm mx-auto">
-            <DashboardPreview t={t} showRail={false} />
+            <MobilePreview t={t} />
+            <Link href="/aria#app" className="mt-4 flex items-center justify-center gap-1.5 text-sm text-slate-400 hover:text-green-400 transition-colors">
+              {t.hero.realShots} <span aria-hidden>→</span>
+            </Link>
           </AnimateIn>
         </div>
       </div>

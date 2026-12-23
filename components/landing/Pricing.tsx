@@ -6,9 +6,9 @@ import Link from 'next/link'
 import { Check, Zap } from 'lucide-react'
 import Button from '@/components/ui/Button'
 import Badge from '@/components/ui/Badge'
-import Modal from '@/components/ui/Modal'
 import AnimateIn from '@/components/ui/AnimateIn'
 import SectionChip from '@/components/ui/SectionChip'
+import { SUBSCRIPTIONS_OPEN } from '@/lib/launch'
 import { useT } from '@/lib/i18n/LanguageContext'
 
 export default function Pricing() {
@@ -17,7 +17,6 @@ export default function Pricing() {
   const [billing, setBilling] = useState<'monthly' | 'yearly'>('yearly')
   const [loading, setLoading] = useState(false)
   const [inView, setInView] = useState(false)
-  const [showComingSoon, setShowComingSoon] = useState(false)
   const sectionRef = useRef<HTMLElement>(null)
 
   useEffect(() => {
@@ -31,10 +30,8 @@ export default function Pricing() {
     return () => obs.disconnect()
   }, [])
 
-  // Checkout real de Stripe — pausado hasta el lanzamiento (ver comentario
-  // junto al botón CTA más abajo, que ahora mismo llama a
-  // setShowComingSoon en vez de a esta función). Se deja intacta para
-  // reactivar el botón con un solo cambio cuando el producto esté listo.
+  // Checkout real de Stripe — solo se usa con SUBSCRIPTIONS_OPEN en true
+  // (lib/launch.ts). Mientras tanto el botón lleva a la demo gratuita.
   async function handleSubscribe() {
     setLoading(true)
     try {
@@ -64,10 +61,8 @@ export default function Pricing() {
     }
   }
 
-  // Precio de lanzamiento — temporal, para los primeros en registrarse
-  // mientras las suscripciones están en pausa (ver ComingSoon modal más
-  // abajo). El precio "normal" (regularPrice) es al que se sube cuando
-  // el producto salga de beta en noviembre.
+  // Precio de lanzamiento — temporal. El precio "normal" (regularPrice) es
+  // al que se sube cuando el producto salga de beta.
   const isMonthly    = billing === 'monthly'
   const regularPrice = isMonthly ? 29 : 249
   const price        = isMonthly ? 19 : 149
@@ -132,10 +127,8 @@ export default function Pricing() {
             <Zap className="w-3 h-3" />
             {t.pricing.launchBadge}
           </Badge>
-          {billing === 'yearly' && (
-            <Badge variant="gold">
-              {t.pricing.mostPopular}
-            </Badge>
+          {!SUBSCRIPTIONS_OPEN && (
+            <Badge variant="gold">{t.pricing.comingSoon.badge}</Badge>
           )}
         </div>
 
@@ -160,13 +153,21 @@ export default function Pricing() {
             {!savings && <div className="mb-2" />}
             <p className="text-slate-500 text-xs leading-relaxed mb-6">{launchNote}</p>
 
-            <Button
-              size="lg"
-              className="w-full"
-              onClick={() => setShowComingSoon(true)}
-            >
-              {t.pricing.ctaButton}
-            </Button>
+            {SUBSCRIPTIONS_OPEN ? (
+              <Button size="lg" className="w-full" loading={loading} onClick={handleSubscribe}>
+                {t.pricing.ctaButton}
+              </Button>
+            ) : (
+              <>
+                <p className="text-slate-300 text-sm leading-relaxed mb-4">
+                  <strong className="text-amber-300 font-semibold">{t.pricing.comingSoon.title}.</strong>{' '}
+                  {t.pricing.comingSoon.body}
+                </p>
+                <Link href="/register">
+                  <Button size="lg" className="w-full">{t.pricing.comingSoon.ctaTry}</Button>
+                </Link>
+              </>
+            )}
           </div>
 
           <div className="relative px-8 pb-8 lg:p-8 lg:py-10 flex flex-col justify-center border-t border-white/8 lg:border-t-0">
@@ -185,32 +186,9 @@ export default function Pricing() {
         </div>
 
         <p className="text-center text-xs text-slate-500 mt-6">
-          {t.pricing.footerNote}
+          {SUBSCRIPTIONS_OPEN ? t.pricing.footerNote : t.pricing.comingSoon.footerNote}
         </p>
       </div>
-
-      <Modal open={showComingSoon} onClose={() => setShowComingSoon(false)}>
-        <Badge variant="gold" className="mb-4">
-          <Zap className="w-3 h-3" />
-          {t.pricing.comingSoon.badge}
-        </Badge>
-        <h3 className="font-heading text-2xl font-bold text-white mb-3">
-          {t.pricing.comingSoon.title}
-        </h3>
-        <p className="text-slate-400 text-sm leading-relaxed mb-6">
-          {t.pricing.comingSoon.body}
-        </p>
-        <div className="flex flex-col gap-2.5">
-          <Link href="/register" onClick={() => setShowComingSoon(false)}>
-            <Button size="lg" className="w-full">
-              {t.pricing.comingSoon.ctaTry}
-            </Button>
-          </Link>
-          <Button variant="ghost" size="lg" className="w-full" onClick={() => setShowComingSoon(false)}>
-            {t.pricing.comingSoon.ctaClose}
-          </Button>
-        </div>
-      </Modal>
     </section>
   )
 }

@@ -11,6 +11,7 @@ import {
 } from 'lucide-react'
 import Badge from '@/components/ui/Badge'
 import UpgradeButton from './UpgradeButton'
+import { SUBSCRIPTIONS_OPEN } from '@/lib/launch'
 import CancelButton from './CancelButton'
 import { useT } from '@/lib/i18n/LanguageContext'
 
@@ -565,13 +566,19 @@ export default function DashboardContent({
                 </div>
                 <div>
                   <div className="font-heading text-white font-semibold">{t.dashboard.upgradePaperTitle}</div>
-                  <div className="text-slate-400 text-sm mt-1 leading-relaxed">{t.dashboard.upgradePaperDesc}</div>
+                  <div className="text-slate-400 text-sm mt-1 leading-relaxed">{SUBSCRIPTIONS_OPEN ? t.dashboard.upgradePaperDesc : t.dashboard.upgradeSoonDesc}</div>
                 </div>
               </div>
-              <div className="relative grid grid-cols-2 gap-3">
-                <UpgradeButton plan="monthly" label={t.dashboard.upgradeMonthly}/>
-                <UpgradeButton plan="yearly"  label={t.dashboard.upgradeYearly} recommended/>
-              </div>
+              {SUBSCRIPTIONS_OPEN ? (
+                <div className="relative grid grid-cols-2 gap-3">
+                  <UpgradeButton plan="monthly" label={t.dashboard.upgradeMonthly}/>
+                  <UpgradeButton plan="yearly"  label={t.dashboard.upgradeYearly} recommended/>
+                </div>
+              ) : (
+                <div className="relative text-center px-4 py-3 rounded-xl border border-amber-500/25 bg-amber-500/8 text-amber-300 text-sm font-semibold">
+                  {t.pricing.comingSoon.title}
+                </div>
+              )}
             </div>
           </AnimCard>
         )}

@@ -28,11 +28,11 @@ export default function Comparison() {
           <div className="rounded-2xl border border-white/8 overflow-hidden bg-white/[0.02]">
 
             {/* Header */}
-            <div className="grid grid-cols-3 bg-white/5 border-b border-white/8">
-              <div className="px-5 py-4 text-xs font-mono text-slate-500 uppercase tracking-widest">
+            <div className="grid grid-cols-2 sm:grid-cols-3 bg-white/5 border-b border-white/8">
+              <div className="hidden sm:block px-5 py-4 text-xs font-mono text-slate-500 uppercase tracking-widest">
                 {t.comparison.colFeature}
               </div>
-              <div className="px-5 py-4 text-center border-l border-white/8">
+              <div className="px-4 sm:px-5 py-4 text-center sm:border-l border-white/8">
                 <span className="text-sm font-bold text-amber-300 flex items-center justify-center gap-2">
                   <Bot className="w-4 h-4" />
                   {t.comparison.colAria}
@@ -50,24 +50,24 @@ export default function Comparison() {
             {t.comparison.rows.map((row, i) => (
               <div
                 key={row.feature}
-                className={`grid grid-cols-3 border-b border-white/6 last:border-0 transition-colors hover:bg-white/[0.025] ${
+                className={`grid grid-cols-2 sm:grid-cols-3 border-b border-white/6 last:border-0 transition-colors hover:bg-white/[0.025] ${
                   i % 2 === 0 ? '' : 'bg-white/[0.015]'
                 }`}
               >
-                <div className="px-5 py-4 text-sm text-slate-400 flex items-center">
+                <div className="col-span-2 sm:col-span-1 px-4 sm:px-5 pt-4 pb-0 sm:py-4 text-sm font-medium sm:font-normal text-slate-300 sm:text-slate-400 flex items-center">
                   {row.feature}
                 </div>
-                <div className="px-5 py-4 border-l border-white/8 flex items-center gap-2.5">
+                <div className="min-w-0 px-4 sm:px-5 py-3 sm:py-4 sm:border-l border-white/8 flex items-start sm:items-center gap-2.5">
                   <div className="w-5 h-5 rounded-full bg-green-500/15 border border-green-500/30 flex items-center justify-center flex-shrink-0">
                     <Check className="w-3 h-3 text-green-500" />
                   </div>
                   <span className="text-sm text-slate-200">{row.aria}</span>
                 </div>
-                <div className="px-5 py-4 border-l border-white/8 flex items-center gap-2.5">
+                <div className="min-w-0 px-4 sm:px-5 py-3 sm:py-4 border-l border-white/8 flex items-start sm:items-center gap-2.5">
                   <div className="w-5 h-5 rounded-full bg-red-500/10 border border-red-500/20 flex items-center justify-center flex-shrink-0">
                     <X className="w-3 h-3 text-red-400" />
                   </div>
-                  <span className="text-sm text-slate-500">{row.manual}</span>
+                  <span className="text-sm text-slate-400">{row.manual}</span>
                 </div>
               </div>
             ))}

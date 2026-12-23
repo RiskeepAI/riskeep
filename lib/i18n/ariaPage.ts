@@ -1,7 +1,7 @@
 /* ─────────────────────────────────────────────────────────────────────────────
    Textos de la página /aria ("Cómo funciona ARIA"). Aparte de translations.ts
    porque es contenido largo de una sola página. Cifras y valores por defecto
-   sacados de ARIA 9.0 (config/settings.toml, README) y del backtest de
+   sacados de ARIA (config/settings.toml, README) y del backtest de
    lib/data/backtest.ts — si cambian allí, cambiarlos aquí.
    ───────────────────────────────────────────────────────────────────────────── */
 import type { Lang } from './translations'
@@ -12,9 +12,9 @@ const es = {
   title: 'Todo lo que hace ARIA,',
   titleAccent: 'sin letra pequeña',
   subtitle:
-    'Qué mira, cuándo entra, cómo protege tu cuenta, qué papel tiene la IA y qué no hace nunca. Con capturas reales de ARIA 9.0 y las cifras medidas, también las malas.',
+    'Qué mira, cuándo entra, cómo protege tu cuenta, qué papel tiene la IA y qué no hace nunca. Con capturas reales de la app y las cifras medidas, también las malas.',
   ctaPrimary: 'Probar gratis en demo',
-  ctaNews: 'Novedades de la 9.0',
+  ctaNews: 'Novedades',
   ctaGuide: 'Guía de instalación (PDF)',
   toc: [
     ['ciclo', 'El ciclo'],
@@ -26,7 +26,7 @@ const es = {
     ['app', 'La app'],
     ['no-hace', 'Lo que no hace'],
   ] as ReadonlyArray<readonly [string, string]>,
-  heroCaption: 'Panel de ARIA 9.0 en cuenta demo: estrategia activa, régimen de BTC, votos por mercado, tarjeta «Hoy» y posiciones abiertas.',
+  heroCaption: 'Panel en modo Avanzado, con cuenta demo: estrategia activa, régimen de BTC, votos por mercado, tarjeta «Hoy» y posiciones abiertas.',
   demoNote: 'Capturas de una instalación de prueba con precios reales de Bitget; capital y operaciones de ejemplo.',
 
   tocLabel: 'En esta página',
@@ -102,7 +102,7 @@ const es = {
   mkChip: 'Varios mercados',
   mkTitle: 'Cripto, oro, petróleo, índices y acciones',
   mkSub:
-    'Bitget ofrece futuros perpetuos en USDT sobre mucho más que cripto. ARIA los agrupa por clase y cada clase tiene su modo (apagado, sombra o demo), su estrategia y su tope de posiciones.',
+    'Todo desde tu cuenta de Bitget, que ofrece futuros perpetuos en USDT sobre mucho más que cripto. ARIA los agrupa por clase y cada clase tiene su modo (apagado, sombra o demo), su estrategia y su tope de posiciones.',
   mkCols: ['Clase', 'Estado', 'Qué hay medido', 'Recomendada'],
   mkRows: [
     ['Cripto', 'Validada', 'Tendencia 4h validada fuera de muestra: +0,31R/op en 253 operaciones.', 'Tendencia 4h'],
@@ -114,7 +114,7 @@ const es = {
   mkTableNote: 'Fuera de cripto todo viene apagado: tú eliges qué clases activar y en qué modo. Ninguna está validada todavía.',
   mkPoints: [
     'Explorador con todos los perpetuos USDT de Bitget (unos 870): precio, volumen, apalancamiento máximo y la opinión de ARIA según sus backtests.',
-    'Sin entradas nuevas en fin de semana fuera de cripto: el mercado de origen está cerrado y el precio puede abrir con hueco.',
+    'Sin entradas nuevas en fin de semana fuera de cripto: el mercado de origen está cerrado y el precio puede abrir con hueco. En acciones e índices, solo con la bolsa abierta.',
     'Noticias por clase (Google News, OilPrice, CNBC, Yahoo) y un resumen de cada mercado con IA cada 6 horas.',
     'Una carpeta de operaciones ordenada por cuenta, clase, mercado y año, con un índice en CSV.',
   ],
@@ -136,7 +136,7 @@ const es = {
   riskSub: 'La rentabilidad no se controla; el riesgo, sí. Estos son los límites que ARIA aplica por defecto (todos se pueden ajustar).',
   riskLayers: [
     { t: 'Riesgo fijo por operación', d: '0,30 % del capital por defecto, calculado con la distancia real al stop.' },
-    { t: 'Stop en el exchange', d: 'Cada posición abre con su stop nativo en Bitget, no solo en tu ordenador.' },
+    { t: 'Stop en el exchange', d: 'Cada posición abre con su stop nativo en Bitget, no solo en tu ordenador. Al moverlo, ARIA modifica esa misma orden para no dejar la posición sin stop.' },
     { t: 'Máximo de posiciones', d: '10 en total por defecto, y un tope propio para cada clase.' },
     { t: 'Freno por eventos', d: 'Sin entradas 60 min antes y después de la Fed, IPC, empleo o PIB; alrededor de los inventarios de crudo; 18 h antes de resultados.' },
     { t: 'Pausas automáticas', d: 'Se detienen las entradas con un 5 % de pérdida en el día o un 20 % de caída desde el máximo.' },
@@ -181,8 +181,8 @@ const es = {
 
   /* ── App ── */
   appChip: 'La app',
-  appTitle: 'Un recorrido por ARIA 9.0',
-  appSub: 'Es una app nativa para Mac y Windows: se abre en su propia ventana y todo se queda en tu equipo. Si esa ventana no pudiera abrirse, ARIA abre el mismo panel en tu navegador. Modo Sencillo para el día a día; Avanzado si quieres verlo todo.',
+  appTitle: 'Un recorrido por ARIA',
+  appSub: 'Es una app nativa para Mac y Windows: se abre en su propia ventana y todo se queda en tu equipo. Si esa ventana no pudiera abrirse, ARIA abre el mismo panel en tu navegador. El modo Sencillo enseña tu dinero, tus posiciones y lo que ha hecho ARIA; el Avanzado, que es el de estas capturas, lo enseña todo.',
   shots: [
     { k: 'panel', t: 'Panel', d: 'La estrategia activa, el régimen de BTC, los votos de cada mercado, «Hoy» y tus posiciones.' },
     { k: 'mercados', t: 'Mercados', d: 'Todas las clases, su modo y el camino a dinero real; el calendario de eventos con el freno activo.' },
@@ -195,6 +195,9 @@ const es = {
   ],
   toolsTitle: 'Y además',
   tools: [
+    ['Perfiles', 'guarda qué opera ARIA y cómo, y cambia de uno a otro con un clic y vista previa'],
+    ['Cambio de cuenta seguro', 'demo y real, cada una con su propio estado de riesgo'],
+    ['Dos modos', 'Sencillo para el día a día, Avanzado para verlo todo'],
     ['Tarjeta «Hoy»', 'resultado del día, posiciones cerca del stop, eventos y lo que ve la IA'],
     ['Diario y estadísticas en R', 'cada operación con su ficha, gráfico, nota propia, PDF y CSV (también fiscal)'],
     ['Telegram', 'avisos de entradas, cierres y alertas; se pueden activar por clase'],
@@ -229,9 +232,9 @@ const en: typeof es = {
   title: 'Everything ARIA does,',
   titleAccent: 'no small print',
   subtitle:
-    'What it watches, when it enters, how it protects your account, what the AI does and what it never does. With real ARIA 9.0 screenshots and the measured numbers, bad ones included.',
+    'What it watches, when it enters, how it protects your account, what the AI does and what it never does. With real screenshots of the app and the measured numbers, bad ones included.',
   ctaPrimary: 'Try it free in demo',
-  ctaNews: 'What’s new in 9.0',
+  ctaNews: 'What’s new',
   ctaGuide: 'Installation guide (PDF)',
   toc: [
     ['ciclo', 'The cycle'],
@@ -243,7 +246,7 @@ const en: typeof es = {
     ['app', 'The app'],
     ['no-hace', 'What it doesn’t do'],
   ],
-  heroCaption: 'ARIA 9.0 Home on a demo account: active strategy, BTC regime, per-market votes, the “Today” card and open positions.',
+  heroCaption: 'Home in Advanced mode, on a demo account: active strategy, BTC regime, per-market votes, the “Today” card and open positions.',
   demoNote: 'Screenshots from a test install with live Bitget prices; sample capital and trades.',
 
   tocLabel: 'On this page',
@@ -315,7 +318,7 @@ const en: typeof es = {
   mkChip: 'Multiple markets',
   mkTitle: 'Crypto, gold, oil, indices and stocks',
   mkSub:
-    'Bitget offers USDT perpetual futures on much more than crypto. ARIA groups them by class, and each class has its own mode (off, shadow or demo), strategy and position cap.',
+    'All from your Bitget account, which offers USDT perpetual futures on much more than crypto. ARIA groups them by class, and each class has its own mode (off, shadow or demo), strategy and position cap.',
   mkCols: ['Class', 'Status', 'What’s measured', 'Recommended'],
   mkRows: [
     ['Crypto', 'Validated', '4h Trend validated out of sample: +0.31R/trade over 253 trades.', '4h Trend'],
@@ -327,7 +330,7 @@ const en: typeof es = {
   mkTableNote: 'Outside crypto everything ships switched off: you choose which classes to enable and in which mode. None is validated yet.',
   mkPoints: [
     'Explorer with every Bitget USDT perpetual (around 870): price, volume, max leverage and ARIA’s view from its backtests.',
-    'No new entries at weekends outside crypto: the underlying market is closed and price can gap at the open.',
+    'No new entries at weekends outside crypto: the underlying market is closed and price can gap at the open. Stocks and indices, only while the stock market is open.',
     'News per class (Google News, OilPrice, CNBC, Yahoo) and an AI summary of each market every 6 hours.',
     'A trades folder organised by account, class, market and year, with a CSV index.',
   ],
@@ -348,7 +351,7 @@ const en: typeof es = {
   riskSub: 'You can’t control returns; you can control risk. These are the limits ARIA applies by default (all adjustable).',
   riskLayers: [
     { t: 'Fixed risk per trade', d: '0.30% of capital by default, sized from the real distance to the stop.' },
-    { t: 'Stop on the exchange', d: 'Every position opens with its native stop on Bitget, not just on your computer.' },
+    { t: 'Stop on the exchange', d: 'Every position opens with its native stop on Bitget, not just on your computer. To move it, ARIA edits that same order so the position is never left without a stop.' },
     { t: 'Max positions', d: '10 in total by default, plus a cap for each class.' },
     { t: 'Event guard', d: 'No entries 60 min before and after the Fed, CPI, jobs or GDP; around crude inventories; 18 h before earnings.' },
     { t: 'Automatic pauses', d: 'Entries stop at a 5% daily loss or a 20% drawdown from the peak.' },
@@ -390,8 +393,8 @@ const en: typeof es = {
   shadowShotCaption: 'Shadow page: parallel modes, their results and the positions they would have opened.',
 
   appChip: 'The app',
-  appTitle: 'A tour of ARIA 9.0',
-  appSub: 'It’s a native app for Mac and Windows: it opens in its own window and everything stays on your machine. If that window can’t open, ARIA opens the same dashboard in your browser. Simple mode for everyday use; Advanced if you want to see everything.',
+  appTitle: 'A tour of ARIA',
+  appSub: 'It’s a native app for Mac and Windows: it opens in its own window and everything stays on your machine. If that window can’t open, ARIA opens the same dashboard in your browser. Simple mode shows your money, your positions and what ARIA has done; Advanced, the one in these screenshots, shows everything.',
   shots: [
     { k: 'panel', t: 'Home', d: 'Active strategy, BTC regime, each market’s votes, “Today” and your positions.' },
     { k: 'mercados', t: 'Markets', d: 'Every class, its mode and path to real money; the event calendar with the guard on.' },
@@ -404,6 +407,9 @@ const en: typeof es = {
   ],
   toolsTitle: 'And also',
   tools: [
+    ['Profiles', 'save what ARIA trades and how, and switch with one click and a preview'],
+    ['Safe account switching', 'demo and live, each with its own risk state'],
+    ['Two modes', 'Simple for every day, Advanced to see it all'],
     ['“Today” card', 'the day’s result, positions near their stop, events and what the AI sees'],
     ['Journal and stats in R', 'every trade with its sheet, chart, your own note, PDF and CSV (tax export too)'],
     ['Telegram', 'alerts for entries, exits and warnings; can be set per class'],

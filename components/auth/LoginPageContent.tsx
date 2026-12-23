@@ -6,12 +6,14 @@ import Image from 'next/image'
 import { Suspense } from 'react'
 import { Lock } from 'lucide-react'
 import LoginForm from './LoginForm'
+import { SUBSCRIPTIONS_OPEN } from '@/lib/launch'
 import { useT } from '@/lib/i18n/LanguageContext'
 
 export default function LoginPageContent() {
   const searchParams = useSearchParams()
   const t = useT()
-  const plan = searchParams.get('plan') as 'monthly' | 'yearly' | null
+  // Con las suscripciones cerradas, ?plan= se ignora: es un login normal
+  const plan = SUBSCRIPTIONS_OPEN ? searchParams.get('plan') as 'monthly' | 'yearly' | null : null
   const hasError = searchParams.get('error') === 'link_expired'
 
   const planLabel =

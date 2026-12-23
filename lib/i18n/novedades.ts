@@ -37,6 +37,84 @@ const es = {
   ctaDemo: 'Probar gratis en demo',
   releases: [
     {
+      version: '9.4',
+      date: '2026-12-23',
+      title: 'Modo Sencillo de verdad y cuentas más seguras',
+      summary: 'Las pantallas enseñan primero lo importante: tu dinero, tus posiciones y lo que ha hecho ARIA. Por dentro, cambiar entre demo y real y mover los stops es más seguro.',
+      groups: [
+        { name: 'Pantallas', items: [
+          ['new', 'Modo Sencillo en todas las páginas. En Mercados dice «sube», «baja» o «sin tendencia» en vez de votos e indicadores.'],
+          ['new', 'Panel nuevo: capital, resultado del día y avisos arriba; después, tus posiciones y lo que ha hecho ARIA.'],
+          ['improved', 'Letra más grande, más contraste y manejo con teclado. Los gráficos y las fuentes van dentro de la app.'],
+          ['improved', 'Noticias con títulos en tu idioma.'],
+        ] },
+        { name: 'Posiciones y cuenta', items: [
+          ['improved', 'Al mover un stop, ARIA modifica la orden que ya está en Bitget: la posición no se queda sin stop mientras tanto. Si Bitget no lo admite, cancela y vuelve a ponerlo, como antes.'],
+          ['fixed', 'Si Bitget rechaza el stop al abrir, ARIA lo detecta, avisa y lo vuelve a colocar.'],
+          ['fixed', 'Cambiar entre demo y real sin reiniciar ya no mezcla las dos cuentas; cada una guarda su propio estado de riesgo.'],
+          ['improved', 'Con Tendencia, ARIA entra justo al cerrar la vela de 4 horas en vez de unos minutos después.'],
+          ['improved', 'Al aprobar una operación a mano se vuelven a comprobar los límites de riesgo en ese momento.'],
+          ['improved', 'Criterios más exigentes para pasar una clase de demo a dinero real.'],
+        ] },
+        { name: 'IA y seguridad', items: [
+          ['improved', 'Menos gasto de IA: no repite la pregunta tras un «esperar» si no ha cambiado nada importante.'],
+          ['new', 'Recomendación de 5 posiciones a la vez con Tendencia. No cambia tu ajuste: la aplicas tú con un botón.'],
+          ['security', 'Solo la pantalla de ARIA puede leer sus datos en directo.'],
+        ] },
+      ],
+    },
+    {
+      version: '9.3',
+      date: '2026-12-04',
+      title: 'Arranque rápido y actualizaciones desde la app',
+      summary: 'La ventana sale al momento y casi todas las mejoras llegan sin reinstalar. Con los arreglos publicados hasta el 15 de diciembre.',
+      groups: [
+        { name: 'App', items: [
+          ['improved', 'La ventana de ARIA se abre al momento, con una página de carga mientras se conecta.'],
+          ['new', 'Pestaña «Cuenta y app»: tu cuenta de Riskeep, la versión en uso, buscar actualizaciones y reiniciar.'],
+          ['improved', 'Las pantallas también se actualizan solas, no solo el motor.'],
+          ['new', 'Cambios de configuración explicados en lenguaje normal y con botón para volver atrás.'],
+          ['fixed', 'La sesión de Riskeep se cerraba cada pocas horas.'],
+        ] },
+        { name: 'Posiciones y noticias', items: [
+          ['fixed', 'Una posición podía quedarse sin stop en Bitget tras dos rechazos seguidos.'],
+          ['security', 'Un solo ARIA por equipo: si ya hay uno en marcha, el segundo no arranca y lo dice.'],
+          ['improved', 'La IA analista tiene en cuenta el resumen de noticias y el calendario de cada mercado.'],
+          ['fixed', 'Los resúmenes de la IA ya no tapan los titulares.'],
+        ] },
+      ],
+    },
+    {
+      version: '9.2',
+      date: '2026-12-01',
+      title: 'Acciones e índices, con la bolsa abierta',
+      summary: 'Entradas en horario de bolsa y límites de riesgo a la vista.',
+      groups: [
+        { name: 'Novedades', items: [
+          ['new', 'Acciones e índices solo abren posiciones nuevas en horario de la bolsa de Nueva York. Se puede desactivar por clase.'],
+          ['improved', 'Tamaño máximo, pérdida diaria y caída máxima, visibles en el Centro de estrategia con su valor ★ recomendado.'],
+          ['improved', 'Un mercado que tu cuenta de Bitget no tiene deja de analizarse, sin gastar IA.'],
+          ['fixed', 'Una respuesta de la IA cortada a medias se vuelve a pedir en vez de contar como «no operar».'],
+        ] },
+      ],
+    },
+    {
+      version: '9.1',
+      date: '2026-11-28',
+      title: 'Perfiles de configuración',
+      summary: 'Guarda cómo opera ARIA y cambia de una configuración a otra con un clic.',
+      groups: [
+        { name: 'Novedades', items: [
+          ['new', 'Perfiles: mercados, estrategia, IA, riesgo y límites guardados con un nombre. Antes de cargar uno ves qué cambia.'],
+          ['new', 'Resultados por perfil, para comparar configuraciones.'],
+          ['new', '★ de riesgo: aplica los valores recomendados de una vez, con vista previa y su motivo.'],
+          ['new', 'El oro y los metales tienen su propio tamaño máximo por posición.'],
+          ['improved', 'Con una IA en la nube, instalar Ollama pasa a ser opcional.'],
+          ['fixed', 'Llegan aquí también los arreglos de noviembre, como los cierres falsos tras un corte de red.'],
+        ] },
+      ],
+    },
+    {
       version: '9.0',
       date: '2026-10-29',
       title: 'Varios mercados, eventos y IA por tarea',
@@ -161,6 +239,84 @@ const en: typeof es = {
   ctaAria: 'How ARIA works',
   ctaDemo: 'Try it free in demo',
   releases: [
+    {
+      version: '9.4',
+      date: '2026-12-23',
+      title: 'A truly Simple mode and safer accounts',
+      summary: 'Screens show what matters first: your money, your positions and what ARIA has done. Under the hood, switching between demo and live and moving stops is safer.',
+      groups: [
+        { name: 'Screens', items: [
+          ['new', 'Simple mode on every page. Markets says “up”, “down” or “no trend” instead of votes and indicators.'],
+          ['new', 'New Home: capital, the day’s result and alerts on top; then your positions and what ARIA has done.'],
+          ['improved', 'Larger text, better contrast and keyboard support. Charts and fonts ship inside the app.'],
+          ['improved', 'News headings in your language.'],
+        ] },
+        { name: 'Positions and account', items: [
+          ['improved', 'To move a stop, ARIA edits the order already on Bitget, so the position isn’t left without a stop meanwhile. If Bitget doesn’t allow it, it cancels and places it again, as before.'],
+          ['fixed', 'If Bitget rejects the stop on entry, ARIA detects it, warns you and places it again.'],
+          ['fixed', 'Switching between demo and live without restarting no longer mixes the two accounts; each keeps its own risk state.'],
+          ['improved', 'With Trend, ARIA enters right at the 4-hour candle close instead of some minutes later.'],
+          ['improved', 'Approving a trade by hand checks the risk limits again at that moment.'],
+          ['improved', 'Stricter criteria to move a class from demo to real money.'],
+        ] },
+        { name: 'AI and security', items: [
+          ['improved', 'Lower AI usage: it doesn’t ask again after a “wait” unless something important has changed.'],
+          ['new', 'Recommendation of 5 simultaneous positions with Trend. It doesn’t change your setting: you apply it with a button.'],
+          ['security', 'Only ARIA’s own screen can read its live data.'],
+        ] },
+      ],
+    },
+    {
+      version: '9.3',
+      date: '2026-12-04',
+      title: 'Fast start and updates from the app',
+      summary: 'The window opens right away and almost all improvements arrive without reinstalling. Includes the fixes released up to 15 December.',
+      groups: [
+        { name: 'App', items: [
+          ['improved', 'ARIA’s window opens right away, with a loading page while it connects.'],
+          ['new', '“Account and app” tab: your Riskeep account, the version in use, check for updates and restart.'],
+          ['improved', 'Screens update themselves too, not just the engine.'],
+          ['new', 'Setting changes explained in plain language, with a button to go back.'],
+          ['fixed', 'The Riskeep session used to close every few hours.'],
+        ] },
+        { name: 'Positions and news', items: [
+          ['fixed', 'A position could be left without a stop on Bitget after two rejections in a row.'],
+          ['security', 'One ARIA per computer: if one is already running, the second doesn’t start and says so.'],
+          ['improved', 'The AI analyst takes each market’s news summary and calendar into account.'],
+          ['fixed', 'AI summaries no longer cover the headlines.'],
+        ] },
+      ],
+    },
+    {
+      version: '9.2',
+      date: '2026-12-01',
+      title: 'Stocks and indices, while the market is open',
+      summary: 'Entries during stock-market hours and risk limits in plain sight.',
+      groups: [
+        { name: 'Highlights', items: [
+          ['new', 'Stocks and indices only open new positions during New York market hours. Can be turned off per class.'],
+          ['improved', 'Maximum size, daily loss and maximum drawdown, visible in the Strategy Center with their ★ recommended value.'],
+          ['improved', 'A market your Bitget account doesn’t have is no longer analysed, so it spends no AI.'],
+          ['fixed', 'An AI answer cut halfway is requested again instead of counting as “don’t trade”.'],
+        ] },
+      ],
+    },
+    {
+      version: '9.1',
+      date: '2026-11-28',
+      title: 'Configuration profiles',
+      summary: 'Save how ARIA trades and switch from one setup to another with one click.',
+      groups: [
+        { name: 'Highlights', items: [
+          ['new', 'Profiles: markets, strategy, AI, risk and limits saved under a name. Before loading one you see what changes.'],
+          ['new', 'Results per profile, to compare setups.'],
+          ['new', '★ risk: apply the recommended values at once, with a preview and the reason.'],
+          ['new', 'Gold and metals have their own maximum size per position.'],
+          ['improved', 'With a cloud AI, installing Ollama is now optional.'],
+          ['fixed', 'It also brings November’s fixes, such as false closes after a network drop.'],
+        ] },
+      ],
+    },
     {
       version: '9.0',
       date: '2026-10-29',

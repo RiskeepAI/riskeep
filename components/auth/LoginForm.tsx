@@ -4,13 +4,14 @@ import { useState } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import Link from 'next/link'
 import Button from '@/components/ui/Button'
+import { SUBSCRIPTIONS_OPEN } from '@/lib/launch'
 import { useT } from '@/lib/i18n/LanguageContext'
 
 export default function LoginForm() {
   const router = useRouter()
   const searchParams = useSearchParams()
   const t = useT()
-  const plan = searchParams.get('plan') as 'monthly' | 'yearly' | null
+  const plan = SUBSCRIPTIONS_OPEN ? searchParams.get('plan') as 'monthly' | 'yearly' | null : null
 
   const [email, setEmail]       = useState('')
   const [password, setPassword] = useState('')

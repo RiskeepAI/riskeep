@@ -165,7 +165,7 @@ export default function Proof() {
           <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 rounded-2xl border border-amber-500/20 bg-amber-500/[0.04] px-5 py-4">
             <ShieldAlert className="w-5 h-5 text-amber-400 flex-shrink-0" />
             <p className="text-xs text-slate-400 leading-relaxed flex-1">{t.proof.disclaimer}</p>
-            <span className="text-[11px] font-mono text-slate-500 whitespace-nowrap">{t.proof.reproduce}</span>
+            <span className="text-[11px] font-mono text-slate-500 sm:whitespace-nowrap">{t.proof.reproduce}</span>
           </div>
         </AnimateIn>
       </div>

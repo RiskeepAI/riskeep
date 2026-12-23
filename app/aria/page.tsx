@@ -5,7 +5,7 @@ import GlobalBackground from '@/components/ui/GlobalBackground'
 import AriaPageContent from '@/components/aria/AriaPageContent'
 
 const DESCRIPTION =
-  'Cómo funciona ARIA paso a paso: el ciclo de análisis, la estrategia Tendencia 4h con su backtest completo, los mercados por clase, el riesgo capa a capa, la IA por tarea y los modos en sombra. Con capturas reales de ARIA 9.0.'
+  'Cómo funciona ARIA paso a paso: el ciclo de análisis, la estrategia Tendencia 4h con su backtest completo, los mercados por clase, el riesgo capa a capa, la IA por tarea y los modos en sombra. Con capturas reales de la app.'
 
 export const metadata: Metadata = {
   title: 'Cómo funciona ARIA',

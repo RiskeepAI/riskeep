@@ -14,9 +14,8 @@ const spaceGrotesk = Space_Grotesk({
 
 const publicSans = Public_Sans({
   subsets: ['latin'],
-  // 300 (light) is not used anywhere in the codebase — confirmed via
-  // grep for `font-light` / inline `fontWeight: 300` before removing it.
-  weight: ['400', '500', '600', '700'],
+  // Sin `weight`: se usa la fuente variable. Pidiendo pesos sueltos, Google
+  // puede devolver direcciones que Next 16.3 no sabe leer y la compilación falla.
   variable: '--font-body',
   display: 'swap',
 })
