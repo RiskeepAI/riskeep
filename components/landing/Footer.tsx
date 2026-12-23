@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import Image from 'next/image'
 import { Instagram } from 'lucide-react'
+import { CookieSettingsButton } from '@/components/ui/CookieConsent'
 import { useT } from '@/lib/i18n/LanguageContext'
 
 export default function Footer() {
@@ -50,6 +51,7 @@ export default function Footer() {
                   {label}
                 </Link>
               ))}
+              <CookieSettingsButton className="text-sm text-slate-300 hover:text-[#dbe6fe] transition-colors w-fit" />
             </nav>
           </div>
 

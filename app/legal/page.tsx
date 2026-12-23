@@ -11,6 +11,7 @@ import {
   UserCheck, Key, Globe, CreditCard,
   Database, Scale, BookOpen, Copyright,
 } from 'lucide-react'
+import { CookieSettingsButton } from '@/components/ui/CookieConsent'
 import { useT } from '@/lib/i18n/LanguageContext'
 
 /* ─── Types ──────────────────────────────────────────────── */
@@ -521,7 +522,7 @@ function TabTOS() {
         <Chip color="text-cyan-400 bg-cyan-500/8 border-cyan-500/20">{t.legal.tosPrivacyChip}</Chip>
       </Reveal>
       <Reveal delay={70}>
-        <div className="mt-4">
+        <div id="privacidad" className="mt-4 scroll-mt-24">
           <SectionHeader
             icon={<Database className="w-5 h-5 text-cyan-400" />}
             iconBg="bg-cyan-500/10 border border-cyan-500/20"
@@ -793,6 +794,18 @@ export default function LegalPage() {
   const t = useT()
   const [tab, setTab] = useState<MainTab>('legal')
 
+  // /legal#privacidad (enlace del aviso de cookies) abre la tabla de privacidad
+  useEffect(() => {
+    const go = () => {
+      if (location.hash !== '#privacidad') return
+      setTab('tos')
+      setTimeout(() => document.getElementById('privacidad')?.scrollIntoView(), 80)
+    }
+    go()
+    window.addEventListener('hashchange', go)
+    return () => window.removeEventListener('hashchange', go)
+  }, [])
+
   const tabs: { id: MainTab; emoji: string; label: string; num: string }[] = [
     { id: 'legal',       emoji: '⚠️', label: t.legal.tab1, num: '01' },
     { id: 'tos',         emoji: '📋', label: t.legal.tab2, num: '02' },
@@ -888,6 +901,7 @@ export default function LegalPage() {
             <Link href="/#pricing"  className="hover:text-slate-300 transition-colors">{t.legal.legalFooterPricing}</Link>
             <Link href="/legal"     className="text-slate-400 hover:text-slate-300 transition-colors">{t.legal.legalFooterLegal}</Link>
             <Link href="/login"     className="hover:text-slate-300 transition-colors">{t.legal.legalFooterAccount}</Link>
+            <CookieSettingsButton className="hover:text-slate-300 transition-colors" />
           </nav>
           <p className="text-xs text-slate-400">© {new Date().getFullYear()} Riskeep. {t.legal.legalFooterRights}</p>
         </div>

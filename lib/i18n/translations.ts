@@ -288,6 +288,15 @@ const es = {
   },
 
   /* ── FOOTER ─────────────────────────────────────────────────────────────── */
+  cookies: {
+    title:    'Aviso de cookies',
+    text:     'Usamos Google Tag Manager para saber cómo se usa la web. Solo se activa si lo aceptas; la web funciona igual si lo rechazas.',
+    more:     'Más información',
+    accept:   'Aceptar',
+    reject:   'Rechazar',
+    settings: 'Cookies',
+  },
+
   footer: {
     aria:        'Cómo funciona ARIA',
     news:        'Novedades',
@@ -610,7 +619,8 @@ const es = {
       { dataKey: 'Logs del sistema',            dataAnon: null,          storage: 'Local · {~/ARIA_data/logs/}',         tag: 'Ninguno',           tagColor: 'green'  as const },
       { dataKey: 'Email y datos de cuenta',     dataAnon: null,          storage: 'Servidores de Riskeep (Supabase)',    tag: 'Solo gestión',      tagColor: 'yellow' as const },
       { dataKey: 'Datos de pago',               dataAnon: null,          storage: 'Stripe (nunca Riskeep)',              tag: 'Ninguno',           tagColor: 'green'  as const },
-      { dataKey: 'Telemetría / analytics',      dataAnon: null,          storage: 'Google Tag Manager (anonimizado)',    tag: 'Agregado',          tagColor: 'yellow' as const },
+      { dataKey: 'Uso de la web (cookies de analítica)', dataAnon: null, storage: 'Google Tag Manager — solo si lo aceptas. Puedes cambiarlo en «Cookies», al pie de la página', tag: 'Opcional',          tagColor: 'yellow' as const },
+      { dataKey: 'Sesión, idioma y elección de cookies', dataAnon: null, storage: 'Tu navegador — necesarios para que la web funcione', tag: 'Solo gestión', tagColor: 'green' as const },
     ],
     instGuide:        'Descargar guía de instalación completa (PDF)',
     instGuideDesc:    'Paso a paso: instalación, claves de Bitget, Telegram, IA y primeros días en demo',
@@ -905,6 +915,15 @@ const en: typeof es = {
         a: 'No. Trading always involves risk and no strategy wins all the time. ARIA manages risk with discipline, but it does not guarantee positive results. Never invest more than you can afford to lose.',
       },
     ],
+  },
+
+  cookies: {
+    title:    'Cookie notice',
+    text:     'We use Google Tag Manager to learn how the site is used. It only runs if you accept; the site works the same if you decline.',
+    more:     'Learn more',
+    accept:   'Accept',
+    reject:   'Decline',
+    settings: 'Cookies',
   },
 
   footer: {
@@ -1214,7 +1233,8 @@ const en: typeof es = {
       { dataKey: 'System logs',           dataAnon: null,          storage: 'Local · {~/ARIA_data/logs/}',       tag: 'None',              tagColor: 'green'  as const },
       { dataKey: 'Email & account data',  dataAnon: null,          storage: 'Riskeep servers (Supabase)',         tag: 'Management only',   tagColor: 'yellow' as const },
       { dataKey: 'Payment data',          dataAnon: null,          storage: 'Stripe (never Riskeep)',             tag: 'None',              tagColor: 'green'  as const },
-      { dataKey: 'Telemetry / analytics', dataAnon: null,          storage: 'Google Tag Manager (anonymized)',    tag: 'Aggregated',        tagColor: 'yellow' as const },
+      { dataKey: 'Website usage (analytics cookies)', dataAnon: null, storage: 'Google Tag Manager — only if you accept. You can change it under “Cookies”, at the bottom of the page', tag: 'Optional',        tagColor: 'yellow' as const },
+      { dataKey: 'Session, language and cookie choice', dataAnon: null, storage: 'Your browser — needed for the site to work', tag: 'Management only', tagColor: 'green' as const },
     ],
     instGuide:        'Download complete installation guide (PDF)',
     instGuideDesc:    'Step by step: installation, Bitget keys, Telegram, AI and your first days in demo',
