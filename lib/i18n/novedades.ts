@@ -17,13 +17,11 @@ type Release = {
 
 const es = {
   metaTitle: 'Novedades de ARIA',
-  chip: 'Novedades',
   title: 'Qué hay de nuevo en ARIA',
   subtitle: 'Cada versión, explicada sin tecnicismos: lo nuevo, lo que mejora, lo que se ha arreglado y lo que se investigó antes de activarlo.',
   latest: 'Última versión',
   kinds: { new: 'Nuevo', improved: 'Mejora', fixed: 'Arreglo', security: 'Seguridad', research: 'Medido' } as Record<ChangeKind, string>,
   updateNote: 'ARIA avisa cuando hay una versión nueva y se actualiza sola desde la app.',
-  roadmapChip: 'En camino',
   roadmapTitle: 'Lo próximo',
   roadmapSub: 'Sin fechas: cada cosa se activa cuando está medida.',
   roadmap: [
@@ -173,7 +171,7 @@ const es = {
           ['new', 'Cuenta de Riskeep dentro de ARIA: plan, renovación y suscripción detectada sin reiniciar.'],
           ['improved', 'La cuenta demo/real se recuerda entre arranques (solo vuelve a real con suscripción y claves Live).'],
           ['fixed', 'La Tendencia opera con riesgo fijo, como se validó; antes podía recortarse tras pérdidas.'],
-          ['fixed', 'La peor caída del backtest se calcula por fechas, como se vive: 24 pérdidas seguidas y 48,6R (antes 9 y 36R).'],
+          ['fixed', 'La peor caída del backtest se calcula por fechas, como se vive: 24 pérdidas seguidas y 48,6R (antes 9 y 36R). Corregido en la 9.0.2: 23 y 65,2R.'],
         ] },
       ],
     },
@@ -184,7 +182,7 @@ const es = {
       summary: 'Llega la estrategia validada fuera de muestra y un backtest que simula cada operación con las mismas reglas que el bot en vivo.',
       groups: [
         { name: 'Estrategia', items: [
-          ['new', 'Estrategia Tendencia 4h, por defecto: +0,31R por operación y profit factor 1,35 con comisiones, sin necesitar IA.'],
+          ['new', 'Estrategia Tendencia 4h, por defecto: +0,31R por operación y profit factor 1,35 con comisiones, sin necesitar IA. Corregido en la 9.0.2 con el histórico completo: +0,18R y 1,23.'],
           ['new', 'Backtest fiel (comisiones, deslizamiento, huecos, trailing) con validación en un periodo no visto.'],
           ['research', 'La capa de patrones de 15 minutos no tenía ventaja (−0,25R por operación): queda como experimental.'],
           ['fixed', 'Los patrones se detectaban sobre la vela aún abierta y cambiaban al cerrar.'],
@@ -220,13 +218,11 @@ const es = {
 
 const en: typeof es = {
   metaTitle: 'What’s new in ARIA',
-  chip: 'What’s new',
   title: 'What’s new in ARIA',
   subtitle: 'Every release, explained without jargon: what’s new, what’s better, what was fixed and what was researched before switching it on.',
   latest: 'Latest version',
   kinds: { new: 'New', improved: 'Improved', fixed: 'Fixed', security: 'Security', research: 'Measured' },
   updateNote: 'ARIA tells you when a new version is out and updates itself from the app.',
-  roadmapChip: 'Coming up',
   roadmapTitle: 'What’s next',
   roadmapSub: 'No dates: each item is switched on once it’s measured.',
   roadmap: [
@@ -376,7 +372,7 @@ const en: typeof es = {
           ['new', 'Riskeep account inside ARIA: plan, renewal and subscription detected without restarting.'],
           ['improved', 'The demo/real account is remembered between restarts (it only resumes real with a subscription and Live keys).'],
           ['fixed', 'Trend trades with fixed risk, as validated; before, it could be cut after losses.'],
-          ['fixed', 'The backtest’s worst drawdown is computed by date, as it’s lived: 24 losses in a row and 48.6R (was 9 and 36R).'],
+          ['fixed', 'The backtest’s worst drawdown is computed by date, as it’s lived: 24 losses in a row and 48.6R (was 9 and 36R). Corrected in 9.0.2: 23 and 65.2R.'],
         ] },
       ],
     },
@@ -387,7 +383,7 @@ const en: typeof es = {
       summary: 'The out-of-sample validated strategy arrives, with a backtest that simulates every trade with the same rules as the live bot.',
       groups: [
         { name: 'Strategy', items: [
-          ['new', '4h Trend strategy, the default: +0.31R per trade and 1.35 profit factor after fees, no AI needed.'],
+          ['new', '4h Trend strategy, the default: +0.31R per trade and 1.35 profit factor after fees, no AI needed. Corrected in 9.0.2 with the full history: +0.18R and 1.23.'],
           ['new', 'Faithful backtest (fees, slippage, gaps, trailing) validated on an unseen period.'],
           ['research', 'The 15-minute pattern layer had no edge (−0.25R per trade): it stays experimental.'],
           ['fixed', 'Patterns were detected on the still-open candle and changed on close.'],

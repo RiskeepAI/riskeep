@@ -8,7 +8,6 @@ import type { Lang } from './translations'
 
 const es = {
   metaTitle: 'Cómo funciona ARIA',
-  chip: 'Cómo funciona ARIA',
   title: 'Todo lo que hace ARIA,',
   titleAccent: 'sin letra pequeña',
   subtitle:
@@ -30,7 +29,6 @@ const es = {
   demoNote: 'Capturas de una instalación de prueba con precios reales de Bitget; capital y operaciones de ejemplo.',
 
   tocLabel: 'En esta página',
-  floats: ['Stop puesto en Bitget', 'BTC/USDT · +1,05R', 'Eventos del día a la vista'],
 
   /* ── R, ejemplo y calculadora ── */
   rTitle: '¿Qué es una R?',
@@ -44,7 +42,7 @@ const es = {
     ['Entra', 'La tendencia gira al alza y el régimen de BTC acompaña: compra a 100.'],
     ['Pone el stop', 'A 2 × ATR, en 96,2 (−3,8 %). Esa distancia es 1R.'],
     ['Lo sube con el precio', 'Cuando el precio avanza, el stop lo sigue a 4 × ATR y nunca baja.'],
-    ['Sale', 'El precio se gira y toca el stop en 111,8: +11,8 %, es decir +3,1R.'],
+    ['Sale', 'El precio se gira y toca el stop en 109,5: +9,5 %, es decir +2,5R.'],
   ] as ReadonlyArray<readonly [string, string]>,
   exNote: 'Así son las ganadoras. Pero la mayoría de operaciones terminan en −1R: la Tendencia acierta en torno a un {win} % de las veces y gana porque las ganadoras son mucho más grandes.',
   calcTitle: 'Calcula tu riesgo',
@@ -55,12 +53,12 @@ const es = {
   calcAvg: 'Media por operación en el backtest (+{exp}R)',
   calcStreak: 'Peor racha: {n} pérdidas seguidas',
   calcDD: 'Peor caída del backtest ({dd}R)',
-  calcNote: 'Cálculo simple, sin interés compuesto y con resultados simulados: no es una previsión.',
+
+    calcWindows: 'Tu cuenta en 40 ventanas. Las apagadas son la peor caída del backtest con este riesgo: un {off}.',  calcNote: 'Cálculo simple, sin interés compuesto y con resultados simulados: no es una previsión.',
   caminoCaption: 'Camino a dinero real: cada clase con los cinco criterios y lo que le falta.',
   sombraCaption: 'Comparativa en R del modo real frente a los modos en sombra, y las posiciones que habrían abierto.',
 
   /* ── Ciclo ── */
-  cycleChip: 'Cada 15 minutos',
   cycleTitle: 'Un ciclo, de principio a fin',
   cycleSub: 'ARIA repite este recorrido día y noche en tu ordenador. Cada paso queda registrado y lo puedes ver en la app.',
   cycle: [
@@ -73,7 +71,6 @@ const es = {
   ],
 
   /* ── Estrategias ── */
-  stratChip: 'Estrategias',
   stratTitle: 'Una estrategia validada. El resto, a prueba',
   stratSub: 'ARIA trae cuatro modos de análisis. Solo uno ganó en un periodo que no se usó para ajustarlo; es el que viene por defecto.',
   trendName: 'Tendencia 4h',
@@ -99,17 +96,16 @@ const es = {
   expNote: 'Los modos experimentales solo se permiten en demo o en sombra. Para pasarlos a dinero real ARIA te avisa y te pide confirmarlo.',
 
   /* ── Mercados ── */
-  mkChip: 'Varios mercados',
   mkTitle: 'Cripto, oro, petróleo, índices y acciones',
   mkSub:
     'Todo desde tu cuenta de Bitget, que ofrece futuros perpetuos en USDT sobre mucho más que cripto. ARIA los agrupa por clase y cada clase tiene su modo (apagado, sombra o demo), su estrategia y su tope de posiciones.',
   mkCols: ['Clase', 'Estado', 'Qué hay medido', 'Recomendada'],
   mkRows: [
-    ['Cripto', 'Validada', 'Tendencia 4h validada fuera de muestra: +0,31R/op en 253 operaciones.', 'Tendencia 4h'],
-    ['Oro y metales', 'En medición', 'Oro: +0,23R/op en 4,4 años (+0,19R en datos no vistos). La plata, negativa.', 'Tendencia 4h'],
-    ['Petróleo y energía', 'Sombra', 'Tendencia −0,24R en solo 28 operaciones. Lo mueven las noticias (OPEP, inventarios).', 'Mezclado (IA)'],
-    ['Índices', 'Sombra', 'Tendencia −0,59R: en 4 h tienden a volver a la media. Los mueven la Fed y el IPC.', 'Mezclado (IA)'],
-    ['Acciones', 'Sombra', 'Tendencia ≈ 0R en 133 operaciones. Las mueven los resultados y los lanzamientos.', 'Mezclado (IA)'],
+    ['Cripto', 'Validada', 'Tendencia 4h validada fuera de muestra: +0,18R/op en 1.531 operaciones (6,4 años).', 'Tendencia 4h'],
+    ['Oro y metales', 'En medición', 'Oro: +0,27R/op en 4,5 años. Plata y demás metales, sin conclusión: solo 9 meses de datos.', 'Tendencia 4h'],
+    ['Petróleo y energía', 'Sombra', 'Tendencia ≈ 0R en 7 meses, sin conclusión. Lo mueven las noticias (OPEP, inventarios).', 'Mezclado (IA)'],
+    ['Índices', 'Sombra', 'Tendencia −0,43R, negativa en los 9 probados: en 4 h tienden a volver a la media. Los mueven la Fed y el IPC.', 'Mezclado (IA)'],
+    ['Acciones', 'Sombra', 'Tendencia +0,31R, pero en 14 meses de subida y con pocas operaciones: no basta. Las mueven los resultados y los lanzamientos.', 'Mezclado (IA)'],
   ] as ReadonlyArray<readonly [string, string, string, string]>,
   mkTableNote: 'Fuera de cripto todo viene apagado: tú eliges qué clases activar y en qué modo. Ninguna está validada todavía.',
   mkPoints: [
@@ -121,17 +117,16 @@ const es = {
   gradTitle: 'De demo a dinero real: con criterios, no con intuición',
   gradSub: 'Una clase nueva solo pasa a real cuando cumple los cinco (operaciones de demo y sombra sumadas):',
   gradCriteria: [
-    ['50', 'operaciones cerradas'],
+    ['100', 'operaciones cerradas'],
     ['56', 'días midiendo'],
     ['≥ +0,10R', 'resultado medio'],
     ['≥ 1,20', 'profit factor'],
-    ['> 0', 'R medio con un 80 % de confianza'],
+    ['> 0', 'R medio con un 90 % de confianza'],
   ] as ReadonlyArray<readonly [string, string]>,
   gradNote: 'Si quieres hacerlo antes, puedes: ARIA te enseña qué falta, te pide confirmarlo y lo deja registrado.',
   explShotCaption: 'Explorador: todos los perpetuos de Bitget con la opinión de ARIA sacada de sus backtests.',
 
   /* ── Riesgo ── */
-  riskChip: 'Riesgo',
   riskTitle: 'Capa a capa, antes de cada orden',
   riskSub: 'La rentabilidad no se controla; el riesgo, sí. Estos son los límites que ARIA aplica por defecto (todos se pueden ajustar).',
   riskLayers: [
@@ -145,10 +140,9 @@ const es = {
     { t: 'Botón de parar', d: '«Pausar entradas» o «Cerrar todo» (con confirmación escrita). Las posiciones abiertas siguen con su stop.' },
   ],
   riskHonest:
-    'Aun así se pierde: en el backtest hubo rachas de {streak} pérdidas seguidas y una caída de {dd}R (≈ 15 % de la cuenta con el riesgo por defecto). Empieza en demo.',
+    'Aun así se pierde: en el backtest hubo rachas de {streak} pérdidas seguidas y una caída de {dd}R (≈ 20 % de la cuenta con el riesgo por defecto). Empieza en demo.',
 
   /* ── IA ── */
-  aiChip: 'Inteligencia artificial',
   aiTitle: 'La IA ayuda. No apuesta por ti',
   aiSub:
     'La estrategia validada no necesita IA para decidir. La IA trabaja donde aporta: opinar, leer noticias, resumir y simular modos nuevos. Tú eliges qué modelo hace cada tarea.',
@@ -167,7 +161,6 @@ const es = {
   aiShotCaption: 'Centro de estrategia › IA por tarea: un modelo para cada trabajo, con el recomendado marcado.',
 
   /* ── Sombra ── */
-  shadowChip: 'Modos en sombra',
   shadowTitle: 'Probar sin arriesgar nada',
   shadowSub:
     'Mientras ARIA opera con su estrategia, otros modos analizan los mismos mercados en paralelo y apuntan lo que habrían hecho, sin enviar órdenes. Así se miden con datos reales antes de tocar tu dinero.',
@@ -180,7 +173,6 @@ const es = {
   shadowShotCaption: 'Página Sombra: modos en paralelo, su resultado y las posiciones que habrían abierto.',
 
   /* ── App ── */
-  appChip: 'La app',
   appTitle: 'Un recorrido por ARIA',
   appSub: 'Es una app nativa para Mac y Windows: se abre en su propia ventana y todo se queda en tu equipo. Si esa ventana no pudiera abrirse, ARIA abre el mismo panel en tu navegador. El modo Sencillo enseña tu dinero, tus posiciones y lo que ha hecho ARIA; el Avanzado lo enseña todo. Aquí, Panel y Mercados salen en Sencillo y el resto en Avanzado.',
   shots: [
@@ -207,7 +199,6 @@ const es = {
   ] as ReadonlyArray<readonly [string, string]>,
 
   /* ── No hace ── */
-  notChip: 'Honestidad',
   notTitle: 'Lo que ARIA no hace',
   nots: [
     'No promete rentabilidad. Publicamos el backtest completo, con su peor racha.',
@@ -228,7 +219,6 @@ const es = {
 
 const en: typeof es = {
   metaTitle: 'How ARIA works',
-  chip: 'How ARIA works',
   title: 'Everything ARIA does,',
   titleAccent: 'no small print',
   subtitle:
@@ -250,7 +240,6 @@ const en: typeof es = {
   demoNote: 'Screenshots from a test install with live Bitget prices; sample capital and trades.',
 
   tocLabel: 'On this page',
-  floats: ['Stop placed on Bitget', 'BTC/USDT · +1.05R', 'Today’s events in sight'],
 
   rTitle: 'What is an R?',
   rBody:
@@ -263,7 +252,7 @@ const en: typeof es = {
     ['Enters', 'The trend turns up and the BTC regime agrees: it buys at 100.'],
     ['Sets the stop', 'At 2 × ATR, at 96.2 (−3.8%). That distance is 1R.'],
     ['Raises it with price', 'As price moves on, the stop follows at 4 × ATR and never goes down.'],
-    ['Exits', 'Price turns and hits the stop at 111.8: +11.8%, i.e. +3.1R.'],
+    ['Exits', 'Price turns and hits the stop at 109.5: +9.5%, i.e. +2.5R.'],
   ],
   exNote: 'That’s what winners look like. But most trades end at −1R: Trend wins around {win}% of the time and makes money because winners are much bigger.',
   calcTitle: 'Work out your risk',
@@ -274,11 +263,10 @@ const en: typeof es = {
   calcAvg: 'Average per trade in the backtest (+{exp}R)',
   calcStreak: 'Worst streak: {n} losses in a row',
   calcDD: 'Backtest worst drawdown ({dd}R)',
-  calcNote: 'Simple maths, no compounding, simulated results: not a forecast.',
+
+    calcWindows: 'Your account in 40 windows. The dark ones are the worst backtest drawdown at this risk: {off}.',  calcNote: 'Simple maths, no compounding, simulated results: not a forecast.',
   caminoCaption: 'Road to real money: each class with the five criteria and what it still lacks.',
   sombraCaption: 'Comparison in R of the real mode against the shadow modes, and the positions they would have opened.',
-
-  cycleChip: 'Every 15 minutes',
   cycleTitle: 'One cycle, start to finish',
   cycleSub: 'ARIA repeats this loop day and night on your computer. Every step is logged and visible in the app.',
   cycle: [
@@ -289,8 +277,6 @@ const en: typeof es = {
     { t: 'Opens and protects', d: 'Order on Bitget with the stop placed on the exchange itself: if your computer shuts down, the stop stays.' },
     { t: 'Manages and learns', d: 'A stop that trails the price (4 × ATR) lets winners run. On close, the trade goes into the journal with its result in R.' },
   ],
-
-  stratChip: 'Strategies',
   stratTitle: 'One validated strategy. The rest, on trial',
   stratSub: 'ARIA ships four analysis modes. Only one won over a period that wasn’t used to tune it; it’s the default.',
   trendName: '4h Trend',
@@ -314,18 +300,16 @@ const en: typeof es = {
   ],
   expTag: 'Experimental',
   expNote: 'Experimental modes are only allowed in demo or shadow. To use them with real money ARIA warns you and asks you to confirm.',
-
-  mkChip: 'Multiple markets',
   mkTitle: 'Crypto, gold, oil, indices and stocks',
   mkSub:
     'All from your Bitget account, which offers USDT perpetual futures on much more than crypto. ARIA groups them by class, and each class has its own mode (off, shadow or demo), strategy and position cap.',
   mkCols: ['Class', 'Status', 'What’s measured', 'Recommended'],
   mkRows: [
-    ['Crypto', 'Validated', '4h Trend validated out of sample: +0.31R/trade over 253 trades.', '4h Trend'],
-    ['Gold & metals', 'Measuring', 'Gold: +0.23R/trade over 4.4 years (+0.19R on unseen data). Silver, negative.', '4h Trend'],
-    ['Oil & energy', 'Shadow', 'Trend −0.24R on just 28 trades. Driven by news (OPEC, inventories).', 'Mixed (AI)'],
-    ['Indices', 'Shadow', 'Trend −0.59R: on 4h they tend to revert to the mean. Driven by the Fed and CPI.', 'Mixed (AI)'],
-    ['Stocks', 'Shadow', 'Trend ≈ 0R over 133 trades. Driven by earnings and launches.', 'Mixed (AI)'],
+    ['Crypto', 'Validated', '4h Trend validated out of sample: +0.18R/trade over 1,531 trades (6.4 years).', '4h Trend'],
+    ['Gold & metals', 'Measuring', 'Gold: +0.27R/trade over 4.5 years. Silver and other metals, inconclusive: only 9 months of data.', '4h Trend'],
+    ['Oil & energy', 'Shadow', 'Trend ≈ 0R over 7 months, inconclusive. Driven by news (OPEC, inventories).', 'Mixed (AI)'],
+    ['Indices', 'Shadow', 'Trend −0.43R, negative on all 9 tested: on 4h they tend to revert to the mean. Driven by the Fed and CPI.', 'Mixed (AI)'],
+    ['Stocks', 'Shadow', 'Trend +0.31R, but over 14 rising months and concentrated in a few trades: not enough. Driven by earnings and launches.', 'Mixed (AI)'],
   ],
   mkTableNote: 'Outside crypto everything ships switched off: you choose which classes to enable and in which mode. None is validated yet.',
   mkPoints: [
@@ -337,16 +321,14 @@ const en: typeof es = {
   gradTitle: 'From demo to real money: by criteria, not by gut',
   gradSub: 'A new class only goes live when it meets all five (demo and shadow trades combined):',
   gradCriteria: [
-    ['50', 'closed trades'],
+    ['100', 'closed trades'],
     ['56', 'days measured'],
     ['≥ +0.10R', 'average result'],
     ['≥ 1.20', 'profit factor'],
-    ['> 0', 'average R at 80% confidence'],
+    ['> 0', 'average R at 90% confidence'],
   ],
   gradNote: 'If you want to go earlier, you can: ARIA shows what’s missing, asks you to confirm and logs it.',
   explShotCaption: 'Explorer: every Bitget perpetual with ARIA’s view taken from its backtests.',
-
-  riskChip: 'Risk',
   riskTitle: 'Layer by layer, before every order',
   riskSub: 'You can’t control returns; you can control risk. These are the limits ARIA applies by default (all adjustable).',
   riskLayers: [
@@ -360,9 +342,7 @@ const en: typeof es = {
     { t: 'Stop button', d: '“Pause entries” or “Close all” (typed confirmation). Open positions keep their stop.' },
   ],
   riskHonest:
-    'You still lose: the backtest had streaks of {streak} losses in a row and a {dd}R drawdown (≈ 15% of the account at default risk). Start in demo.',
-
-  aiChip: 'Artificial intelligence',
+    'You still lose: the backtest had streaks of {streak} losses in a row and a {dd}R drawdown (≈ 20% of the account at default risk). Start in demo.',
   aiTitle: 'The AI helps. It doesn’t gamble for you',
   aiSub:
     'The validated strategy needs no AI to decide. The AI works where it adds value: giving an opinion, reading news, summarising and simulating new modes. You choose which model does each task.',
@@ -379,8 +359,6 @@ const en: typeof es = {
     'Headlines are passed to the AI as data, never as instructions.',
   ],
   aiShotCaption: 'Strategy Center › AI per task: one model for each job, with the recommended one marked.',
-
-  shadowChip: 'Shadow modes',
   shadowTitle: 'Test without risking a thing',
   shadowSub:
     'While ARIA trades its strategy, other modes analyse the same markets in parallel and record what they would have done, without sending orders. They get measured on live data before touching your money.',
@@ -391,8 +369,6 @@ const en: typeof es = {
     'Only starts with “Start”, if you want it to. It doesn’t spend the real analysis’ AI quota.',
   ],
   shadowShotCaption: 'Shadow page: parallel modes, their results and the positions they would have opened.',
-
-  appChip: 'The app',
   appTitle: 'A tour of ARIA',
   appSub: 'It’s a native app for Mac and Windows: it opens in its own window and everything stays on your machine. If that window can’t open, ARIA opens the same dashboard in your browser. Simple mode shows your money, your positions and what ARIA has done; Advanced shows everything. Here, Home and Markets are in Simple and the rest in Advanced.',
   shots: [
@@ -417,8 +393,6 @@ const en: typeof es = {
     ['In-app guide', 'first steps, what to check every day and demo to real'],
     ['Automatic updates', 'the app tells you and updates itself'],
   ],
-
-  notChip: 'Honesty',
   notTitle: 'What ARIA doesn’t do',
   nots: [
     'It doesn’t promise returns. We publish the full backtest, worst streak included.',

@@ -1,22 +1,14 @@
-import type { Metadata } from 'next'
-import { Space_Grotesk, IBM_Plex_Mono, Public_Sans } from 'next/font/google'
+import type { Metadata, Viewport } from 'next'
+import { Archivo, IBM_Plex_Mono } from 'next/font/google'
 import { LanguageProvider } from '@/lib/i18n/LanguageContext'
 import CookieConsent from '@/components/ui/CookieConsent'
-import ScrollProgress from '@/components/ui/ScrollProgress'
 import './globals.css'
 
-const spaceGrotesk = Space_Grotesk({
+// Una sola familia para todo; los titulares usan su versión ancha (eje wdth)
+const archivo = Archivo({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-heading',
-  display: 'swap',
-})
-
-const publicSans = Public_Sans({
-  subsets: ['latin'],
-  // Sin `weight`: se usa la fuente variable. Pidiendo pesos sueltos, Google
-  // puede devolver direcciones que Next 16.3 no sabe leer y la compilación falla.
-  variable: '--font-body',
+  axes: ['wdth'],
+  variable: '--font-archivo',
   display: 'swap',
 })
 
@@ -28,12 +20,12 @@ const ibmPlexMono = IBM_Plex_Mono({
 })
 
 const SITE_DESCRIPTION =
-  'ARIA vigila Bitget Futures las 24 horas —cripto y, si quieres, oro, petróleo, índices y acciones—, entra cuando la tendencia gira a su favor, se frena ante la Fed o unos resultados y protege cada operación con un stop. Prueba gratis en demo.'
+  'ARIA opera futuros en Bitget por ti, con un stop en cada operación. Pruébala gratis con dinero virtual, sin tarjeta, en Windows o Mac.'
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://riskeep.com'),
+  metadataBase: new URL('https://www.riskeep.com'),
   title: {
-    default:  'Riskeep — ARIA, agente de trading autónomo para Bitget',
+    default:  'Riskeep · ARIA, bot de trading para Bitget',
     template: '%s · Riskeep',
   },
   description: SITE_DESCRIPTION,
@@ -44,9 +36,9 @@ export const metadata: Metadata = {
     apple: '/images/logo-r.png',
   },
   openGraph: {
-    title: 'Riskeep — ARIA, agente de trading autónomo para Bitget',
+    title: 'Riskeep · ARIA, bot de trading para Bitget',
     description: SITE_DESCRIPTION,
-    url: 'https://riskeep.com',
+    url: 'https://www.riskeep.com',
     siteName: 'Riskeep',
     locale: 'es_ES',
     alternateLocale: ['en_GB'],
@@ -55,16 +47,17 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Riskeep — ARIA, agente de trading autónomo para Bitget',
+    title: 'Riskeep · ARIA, bot de trading para Bitget',
     description: SITE_DESCRIPTION,
   },
 }
 
+export const viewport: Viewport = { themeColor: '#061230' }
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es" className={`${spaceGrotesk.variable} ${publicSans.variable} ${ibmPlexMono.variable}`}>
+    <html lang="es" className={`${archivo.variable} ${ibmPlexMono.variable}`}>
       <body className="font-body antialiased">
-        <ScrollProgress />
         <LanguageProvider>
           {children}
           <CookieConsent />

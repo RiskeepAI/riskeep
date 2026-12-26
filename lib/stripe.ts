@@ -8,7 +8,7 @@ export const PLANS = {
   monthly: {
     id: 'monthly',
     name: 'Mensual',
-    price: 29,
+    price: 9.99,
     interval: 'month' as const,
     stripePriceId: process.env.STRIPE_PRICE_MONTHLY!,
     features: [
@@ -23,12 +23,12 @@ export const PLANS = {
   yearly: {
     id: 'yearly',
     name: 'Anual',
-    price: 249,
+    price: 99.99,
     interval: 'year' as const,
     stripePriceId: process.env.STRIPE_PRICE_YEARLY!,
     features: [
       'Todo lo del plan mensual',
-      '2 meses gratis (ahorra 99€)',
+      'Ahorras 19,89 € al año',
       'Soporte prioritario',
       'Acceso anticipado a nuevas funciones',
     ],

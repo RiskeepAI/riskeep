@@ -1,0 +1,18 @@
+# Riskeep · ARIA
+
+> ARIA es un programa de trading automático para Bitget Futures (perpetuos USDT-M). Se instala en Windows 10/11 o macOS 12+, pone un stop en cada operación y se puede probar gratis con dinero virtual en Bitget Simulated Trading.
+
+- Modos de operación: solo mirar, aprobar cada operación o automático.
+- Estrategia por defecto: Tendencia 4h, con reglas fijas y sin necesidad de IA.
+- IA opcional: Gemini, Claude, OpenAI, Groq o un modelo local con Ollama.
+- Mercados: cripto con la estrategia validada en backtest. Metales, energía, índices y acciones vienen apagados y no están validados.
+- Seguridad: las claves de Bitget se crean sin permiso de retirada y se guardan en el equipo del usuario. El dinero permanece en su cuenta de Bitget.
+- Precio: demo gratis y sin tarjeta. Suscripción de 9,99 EUR al mes o 99,99 EUR al año, todavía no disponible.
+- Riesgo: los futuros pueden hacer perder todo el dinero invertido. ARIA no garantiza ganancias.
+
+## Páginas
+
+- [Portada](https://www.riskeep.com/)
+- [Cómo funciona ARIA](https://www.riskeep.com/aria)
+- [Novedades](https://www.riskeep.com/novedades)
+- [Información legal](https://www.riskeep.com/legal)

@@ -1,7 +1,7 @@
 import { Suspense } from 'react'
 import LoginPageContent from '@/components/auth/LoginPageContent'
 
-export const metadata = { title: 'Iniciar sesión — Riskeep' }
+export const metadata = { title: 'Iniciar sesión', alternates: { canonical: '/login' }, robots: { index: false } }
 
 export default function LoginPage() {
   return (

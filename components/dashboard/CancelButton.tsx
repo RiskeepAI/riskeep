@@ -3,9 +3,12 @@
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { AlertTriangle } from 'lucide-react'
+import { useT, useLang } from '@/lib/i18n/LanguageContext'
 
 export default function CancelButton() {
   const router = useRouter()
+  const t = useT()
+  const { lang } = useLang()
   const [step, setStep]       = useState<'idle' | 'confirm' | 'loading' | 'done'>('idle')
   const [error, setError]     = useState('')
 
@@ -16,7 +19,7 @@ export default function CancelButton() {
       const res = await fetch('/api/subscription/cancel', { method: 'POST' })
       const data = await res.json()
       if (!res.ok) {
-        setError(data.error ?? 'Error al cancelar.')
+        setError(lang === 'es' && data.error ? data.error : t.auth.errGeneric)
         setStep('confirm')
         return
       }
@@ -24,52 +27,52 @@ export default function CancelButton() {
       // Refresh server data after a short delay so Stripe webhook has time to fire
       setTimeout(() => router.refresh(), 1500)
     } catch {
-      setError('Error de conexión. Inténtalo de nuevo.')
+      setError(t.auth.errNetwork)
       setStep('confirm')
     }
   }
 
   if (step === 'done') {
     return (
-      <p className="text-xs text-slate-400 text-center pt-1">
-        ✓ Cancelación programada. Seguirás teniendo acceso hasta que finalice el periodo actual.
+      <p className="text-base text-ink">
+        {t.dashboard.cancelDone}
       </p>
     )
   }
 
   if (step === 'confirm' || step === 'loading') {
     return (
-      <div className="rounded-xl border border-red-500/20 bg-red-500/5 p-4 space-y-3">
+      <div className="rounded-[14px] bg-soft p-5 space-y-3">
         <div className="flex items-start gap-3">
-          <AlertTriangle className="w-4 h-4 text-red-400 flex-shrink-0 mt-0.5" />
-          <p className="text-sm text-slate-300">
-            Seguirás teniendo acceso hasta el final del periodo de facturación. Después ARIA pasará a modo demo automáticamente.
+          <AlertTriangle className="w-4 h-4 text-bad flex-shrink-0 mt-1" />
+          <p className="text-base text-ink">
+            {t.dashboard.cancelInfo}
           </p>
         </div>
         {error && (
-          <p className="text-xs text-red-400">{error}</p>
+          <p className="text-base text-bad" role="alert">{error}</p>
         )}
         <div className="flex gap-2">
           <button
             onClick={handleCancel}
             disabled={step === 'loading'}
-            className="flex items-center gap-2 px-4 py-2 rounded-lg bg-red-500/15 border border-red-500/30 text-red-400 text-sm font-medium hover:bg-red-500/25 transition-colors disabled:opacity-50"
+            className="flex items-center gap-2 min-h-11 cursor-pointer px-4 rounded-[10px] bg-red-700 text-white font-semibold hover:bg-red-800 transition-colors disabled:opacity-50"
           >
             {step === 'loading' ? (
               <>
-                <span className="w-3 h-3 border-2 border-red-400/30 border-t-red-400 rounded-full animate-spin" />
-                Cancelando…
+                <span className="w-3 h-3 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                {t.dashboard.canceling}
               </>
             ) : (
-              'Sí, cancelar'
+              t.dashboard.cancelYes
             )}
           </button>
           <button
             onClick={() => { setStep('idle'); setError('') }}
             disabled={step === 'loading'}
-            className="px-4 py-2 rounded-lg border border-white/8 text-slate-400 text-sm hover:bg-white/5 transition-colors disabled:opacity-50"
+            className="min-h-11 cursor-pointer px-4 rounded-[10px] border border-ink/45 text-ink font-semibold hover:bg-ink/8 transition-colors disabled:opacity-50"
           >
-            No, mantener
+            {t.dashboard.cancelNo}
           </button>
         </div>
       </div>
@@ -80,9 +83,9 @@ export default function CancelButton() {
   return (
     <button
       onClick={() => setStep('confirm')}
-      className="text-xs text-slate-400 hover:text-red-400 transition-colors"
+      className="link min-h-11 cursor-pointer text-base"
     >
-      Cancelar suscripción
+      {t.dashboard.cancelLink}
     </button>
   )
 }

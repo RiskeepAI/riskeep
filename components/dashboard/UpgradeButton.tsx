@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { Zap } from 'lucide-react'
+import { useT } from '@/lib/i18n/LanguageContext'
 
 interface Props {
   plan: 'monthly' | 'yearly'
@@ -10,6 +10,7 @@ interface Props {
 }
 
 export default function UpgradeButton({ plan, label, recommended }: Props) {
+  const t = useT()
   const [loading, setLoading] = useState(false)
 
   async function handleClick() {
@@ -21,7 +22,8 @@ export default function UpgradeButton({ plan, label, recommended }: Props) {
         body: JSON.stringify({ plan }),
       })
       const { url } = await res.json()
-      if (url) window.location.href = url
+      if (url) { window.location.href = url; return }
+      setLoading(false)
     } catch (err) {
       console.error(err)
       setLoading(false)
@@ -33,23 +35,19 @@ export default function UpgradeButton({ plan, label, recommended }: Props) {
       <button
         onClick={handleClick}
         disabled={loading}
-        className="relative flex flex-col items-center justify-center gap-1 px-4 py-3 rounded-xl
-          bg-gradient-to-r from-blue-500 to-cyan-500 text-white font-semibold text-sm
-          hover:from-blue-400 hover:to-cyan-400 transition-all duration-300
-          shadow-lg shadow-blue-500/25 disabled:opacity-60 disabled:cursor-not-allowed"
+        className="flex min-h-[52px] cursor-pointer flex-col items-center justify-center rounded-[10px] bg-amber px-4 py-3 font-semibold text-dark transition-colors hover:bg-[#ffc848] disabled:cursor-not-allowed disabled:opacity-60"
       >
         {loading ? (
           <span className="flex items-center gap-2">
             <span className="w-3.5 h-3.5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-            Redirigiendo…
+            {t.dashboard.redirecting}
           </span>
         ) : (
           <>
             <span className="flex items-center gap-1.5">
-              <Zap className="w-3.5 h-3.5" />
               {label}
             </span>
-            <span className="text-xs text-blue-100 font-normal">Más popular · 2 meses gratis</span>
+            <span className="text-sm font-normal">{t.dashboard.upgradeBadge}</span>
           </>
         )}
       </button>
@@ -60,14 +58,12 @@ export default function UpgradeButton({ plan, label, recommended }: Props) {
     <button
       onClick={handleClick}
       disabled={loading}
-      className="flex items-center justify-center gap-2 px-4 py-3 rounded-xl
-        border border-white/12 bg-white/5 hover:bg-white/8 text-white text-sm font-medium
-        transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
+      className="flex min-h-[52px] cursor-pointer items-center justify-center gap-2 rounded-[10px] border border-ink/45 px-4 py-3 font-semibold text-ink transition-colors hover:bg-ink/8 disabled:cursor-not-allowed disabled:opacity-60"
     >
       {loading ? (
         <span className="flex items-center gap-2">
-          <span className="w-3.5 h-3.5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-          Redirigiendo…
+          <span className="w-3.5 h-3.5 border-2 border-ink/30 border-t-ink rounded-full animate-spin" />
+          {t.dashboard.redirecting}
         </span>
       ) : (
         label

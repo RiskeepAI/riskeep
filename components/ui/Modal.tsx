@@ -49,7 +49,7 @@ export default function Modal({ open, onClose, children }: ModalProps) {
         onClick={onClose}
       />
       <div
-        className="relative w-full max-w-md rounded-2xl border border-amber-500/25 bg-gradient-to-b from-[#0d1220] to-[#080b14] shadow-2xl shadow-black/60 p-7"
+        className="relative w-full max-w-md rounded-2xl border border-white/12 bg-[#0b1426] shadow-2xl shadow-black/60 p-7"
         style={{ animation: 'fade-up 0.25s cubic-bezier(0.16,1,0.3,1)' }}
       >
         <button

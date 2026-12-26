@@ -67,7 +67,7 @@ export default function CookieConsent() {
     setChoice(v)
   }, [choice])
 
-  const btn = 'flex-1 sm:flex-none min-h-11 px-5 rounded-lg border border-white/20 bg-white/8 text-sm font-semibold text-white hover:bg-white/15 transition-colors cursor-pointer'
+  const btn = 'flex-1 sm:flex-none min-h-11 px-5 rounded-lg border border-ink/40 text-base font-semibold text-ink hover:bg-soft transition-colors cursor-pointer'
 
   return (
     <>
@@ -82,10 +82,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       )}
       {open && (
         <section ref={box} tabIndex={-1} aria-label={t.cookies.title}
-          className="fixed inset-x-3 bottom-3 z-[90] mx-auto max-w-3xl rounded-2xl border border-white/15 bg-[#0b1220] p-4 sm:p-5 shadow-2xl shadow-black/70 outline-none sm:flex sm:items-center sm:gap-6">
-          <p className="text-sm leading-relaxed text-slate-300">
+          className="fixed inset-x-3 bottom-3 z-[90] mx-auto max-w-3xl rounded-2xl border border-line bg-soft p-4 sm:p-5 shadow-2xl shadow-ink/30 outline-none sm:flex sm:items-center sm:gap-6">
+          <p className="text-[15px] text-ink-2">
             {t.cookies.text}{' '}
-            <Link href="/legal#privacidad" className="text-white underline underline-offset-2 hover:text-slate-200">{t.cookies.more}</Link>
+            <Link href="/legal#privacidad" className="link">{t.cookies.more}</Link>
           </p>
           <div className="mt-3 flex gap-2 sm:mt-0 sm:flex-shrink-0">
             <button type="button" onClick={() => decide('no')} className={btn}>{t.cookies.reject}</button>
