@@ -1,6 +1,7 @@
 'use client'
 
 import { createContext, useContext, useState, useEffect, ReactNode } from 'react'
+import { usePathname } from 'next/navigation'
 import { translations, Lang, T } from './translations'
 
 /* ── Context type ─────────────────────────────────────────────────────────── */
@@ -18,7 +19,10 @@ const LangCtx = createContext<LangContextType>({
 
 /* ── Provider ─────────────────────────────────────────────────────────────── */
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [lang, setLangState] = useState<Lang>('es')
+  const [saved, setLangState] = useState<Lang>('es')
+  // La portada manda por su dirección: / en español y /en en inglés
+  const path = usePathname()
+  const lang: Lang = path === '/en' ? 'en' : path === '/' ? 'es' : saved
 
   // Restore from localStorage on mount
   useEffect(() => {
@@ -29,6 +33,12 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
       // ignore (SSR / privacy mode)
     }
   }, [])
+
+  // Quien entra por /en sigue en inglés en el resto de páginas
+  useEffect(() => { if (path === '/en') setLang('en') }, [path])
+
+  // Lectores de pantalla y traductores: el idioma del documento sigue al elegido
+  useEffect(() => { document.documentElement.lang = lang }, [lang])
 
   function setLang(l: Lang) {
     setLangState(l)
@@ -47,3 +57,5 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 export const useT    = (): T    => useContext(LangCtx).t
 /** Returns lang + setLang for the language selector */
 export const useLang = ()       => { const { lang, setLang } = useContext(LangCtx); return { lang, setLang } }
+/** Portada en el idioma actual */
+export const useHome = () => (useContext(LangCtx).lang === 'en' ? '/en' : '/')

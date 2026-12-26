@@ -1,3 +1,4 @@
+import { SUBSCRIPTIONS_OPEN } from '@/lib/launch'
 import { NextRequest, NextResponse } from 'next/server'
 import { stripe, PLANS } from '@/lib/stripe'
 import { createClient } from '@/lib/supabase/server'
@@ -10,6 +11,10 @@ export async function POST(req: NextRequest) {
   }
   if (isRateLimited(`checkout:${getClientIp(req)}`, 10, 60_000)) {
     return NextResponse.json({ error: 'Demasiadas peticiones, inténtalo en un minuto' }, { status: 429 })
+  }
+
+  if (!SUBSCRIPTIONS_OPEN) {
+    return NextResponse.json({ error: 'Las suscripciones todavía no están abiertas' }, { status: 403 })
   }
 
   const { plan } = await req.json()

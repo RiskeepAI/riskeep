@@ -1,7 +1,8 @@
 'use client'
 
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import { X } from 'lucide-react'
+import { useLang } from '@/lib/i18n/LanguageContext'
 
 interface ModalProps {
   open: boolean
@@ -10,6 +11,17 @@ interface ModalProps {
 }
 
 export default function Modal({ open, onClose, children }: ModalProps) {
+  const { lang } = useLang()
+  const closeRef = useRef<HTMLButtonElement>(null)
+
+  // Al abrir, el foco entra en la ventana; al cerrar, vuelve a donde estaba
+  useEffect(() => {
+    if (!open) return
+    const prev = document.activeElement as HTMLElement | null
+    closeRef.current?.focus()
+    return () => prev?.focus()
+  }, [open])
+
   useEffect(() => {
     if (!open) return
     function onKey(e: KeyboardEvent) {
@@ -37,13 +49,14 @@ export default function Modal({ open, onClose, children }: ModalProps) {
         onClick={onClose}
       />
       <div
-        className="relative w-full max-w-md rounded-2xl border border-amber-500/25 bg-gradient-to-b from-[#0d1220] to-[#080b14] shadow-2xl shadow-black/60 p-7"
+        className="relative w-full max-w-md rounded-2xl border border-white/12 bg-[#0b1426] shadow-2xl shadow-black/60 p-7"
         style={{ animation: 'fade-up 0.25s cubic-bezier(0.16,1,0.3,1)' }}
       >
         <button
+          ref={closeRef}
           onClick={onClose}
-          aria-label="Cerrar"
-          className="absolute top-4 right-4 text-slate-500 hover:text-white transition-colors cursor-pointer"
+          aria-label={lang === 'es' ? 'Cerrar' : 'Close'}
+          className="absolute top-4 right-4 text-slate-400 hover:text-white transition-colors cursor-pointer"
         >
           <X className="w-5 h-5" />
         </button>
